@@ -59,9 +59,10 @@ subpages = [
 shortname = "Publications"
 src = "publications"
 subpages = [
-  {shortname = "EGMO book", src = "geombook"},
-  {shortname = "Napkin (v1.6)", src = "napkin"},
-  {shortname = "18.02 book", src = "1802"},
+  {shortname = "EGMO", src = "geombook"},
+  {shortname = "Napkin", src = "napkin"},
+  {shortname = "MIT 18.02 (multivar)", src = "1802"},
+  {shortname = "BLAH (lin alg)", src = "blah"},
   {shortname = "Course notes", src = "coursework"},
 ]
 

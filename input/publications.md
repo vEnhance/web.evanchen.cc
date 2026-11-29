@@ -8,15 +8,17 @@ lecture handouts, textbooks, and so on.
 
 ## {{ hl("major", "Textbooks") }}
 
-- [Euclidean Geometry in Mathematical Olympiads](geombook.html).
+- **[Euclidean Geometry in Mathematical Olympiads](geombook.html)**\
   300 pages, published under _MAA Problem Book Series_ (by the AMS).
 
-- [An Infinitely Large Napkin](napkin.html),
-  higher math introduction. Nearing 1000 pages.
+- **[An Infinitely Large Napkin](napkin.html)**\
+  1000 pages, higher math introduction.
 
-- [18.02 course notes](1802.html),
-  textbook for MIT's multivariable calculus course,
-  published under [MIT OpenCourseWare](https://ocw.mit.edu/courses/res-18-016-multivariable-calculus-recitation-notes-fall-2024/).
+- **[MIT 18.02: Linear Algebra and Multivariable Calculus](1802.html)**\
+  500 pages, published under [MIT OpenCourseWare](https://ocw.mit.edu/courses/res-18-016-multivariable-calculus-recitation-notes-fall-2024/)
+
+- **[Basic Linear Algebra Handbook](blah.html)**\
+  Work in progress.
 
 ## {{ hl("thesis", "PhD thesis") }}
 
