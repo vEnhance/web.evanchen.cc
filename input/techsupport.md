@@ -35,7 +35,7 @@ which starts from working in a terminal and the Vim editor
 and works up to deploying your site via Git:
 
 <a href="https://ssg.evanchen.cc" class="btn btn-primary" target="_blank">
-  https://ssg.evanchen.cc (new page)
+  Open https://ssg.evanchen.cc (new page)
 </a>
 
 Once you've done that you can check
