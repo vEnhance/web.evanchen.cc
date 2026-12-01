@@ -6,13 +6,15 @@ indent: 1
 
 This is a [now page](https://nownownow.com/about).
 It's my public answer to "what have you been up to lately"?
-Last updated 23 September 2026.
+Last updated 30 November 2026.
 
 ## Coordinates
 
 I'm mostly near Duke University for fall 2026.
 
 ## Jobs
+
+- I am working on a new linear algebra text, [BLAH](blah.html).
 
 - I'm still running [OTIS](otis.html), which is
   [accepting applications for its 12th year](otis.html).
@@ -31,11 +33,11 @@ I'm mostly near Duke University for fall 2026.
   where I now work with my former mentor [Ken Ono](https://w.wiki/N4uN).
   This has resulted in [several new papers](https://arxiv.org/a/chen_e_2.html).
 
+## Side quests
+
 - I've been maintaining [athe-web](https://github.com/vEnhance/athe-web),
   a Django website for [athemath.org](https://athemath.org).
   The code is kind of a mess though.
-
-## Side quests
 
 - I've been trying to get faster at reading
   [braille, Morse, and semaphore](https://github.com/vEnhance/borse),
@@ -51,6 +53,10 @@ I'm mostly near Duke University for fall 2026.
   (mostly because they're going nowhere fast).
 
 ## Recent checkpoints
+
+- In November 2026 I finished <https://ssg.evanchen.cc>,
+  a guide to static site generators.
+  Encouraging more of the math kids to learn the lost ancient art of Bash.
 
 - In September 2026, the third year of the [OPAL puzzle hunt](opal.html) is now published.
 
