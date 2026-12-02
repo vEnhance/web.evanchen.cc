@@ -56,8 +56,10 @@ NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and
    For example:
    - `Thus $x=3.$` is not acceptable and MUST be typeset as `Thus $x=3$.`
      instead.
+
    - `$a,b,$ and $c$` is not acceptable
      and MUST be typeset as `$a$, $b$, and $c$` instead.
+
    - `Let $x_1, \dots, x_n$ be integers` is not acceptable
      and MUST be typeset as `Let $x_1$, \dots, $x_n$ be integers` instead.
 
