@@ -149,3 +149,10 @@ a teaching style. More precisely, my teaching style focuses on ideas. In my
 classes, by teaching classified ideas, you will achieve proper mastery in
 problem-solving and in more advanced levels, you will also learn how to
 create new ideas!
+
+## {{ hl("michael", "Michael Luo") }}
+
+- Contact: $\text{luomichaelcunhao}\texttt{@}\text{gmail}{.}\text{com}$
+- Open to 1:1 lessons.
+
+In exchange for your soul, I will teach you to complex bash.
