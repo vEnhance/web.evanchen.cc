@@ -82,6 +82,8 @@ if you want to shop around:
 - Dennis Chen's [bounce.cls](https://gitlab.com/chennisden/tex/bounce)
 - unity858's [seto.cls][seto]
 
+[seto]: https://github.com/unity858/sundry/blob/main/latex/second%20sty/seto.cls
+
 ### {{ faq("L-4", "How do I use a custom style file like evan.sty?") }}
 
 [Check Google.](https://www.google.com/search?q=where+to+put+latex+custom+package)
