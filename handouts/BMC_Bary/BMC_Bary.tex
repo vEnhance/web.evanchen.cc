@@ -86,14 +86,25 @@
 \end{abstract}
 
 \section{Introduction}
-Cartesian coordinates are great: they allow you to translate an arbitrarily complicated geometry problem into a straightforward (albeit tedious) computation.  However, the reference frame of Cartesian coordinates is a bit weird: you start with a pair of perpendicular lines and build everything from there.  This works fine for certain problems (USAMO 2012/5, anyone?), but is otherwise awkward.
+Cartesian coordinates are great:
+they allow you to translate an arbitrarily complicated geometry problem into a
+straightforward (albeit tedious) computation.
+However, the reference frame of Cartesian coordinates is a bit weird:
+you start with a pair of perpendicular lines and build everything from there.
+This works fine for certain problems (USAMO 2012/5, anyone?), but is otherwise awkward.
 
 \textit{Barycentric coordinates} follow the same theme, but are based off an arbitrary triangle, rather than a pair of perpendicular lines.  The three vertices of the triangle play the role of the origin, and the sides of the triangle play the role of the axes.
 
 In this lecture, we will present these tools ``on the fly'' as they appear in a single problem.
 
 \section{The Problem}
-(Almost TSTST 2012) Triangle $ABC$ is inscribed in circle $\Omega$.  The interior angle bisector of angle $A$ intersects side $BC$ and $\Omega$ at $D$ and $L$ (other than $A$), respectively.  Let $M$ be the midpoint of side $BC$.  The circumcircle of triangle $ADM$ intersects sides $AB$ and $AC$ again at $Q$ and $P$ (other than $A$), respectively.  If $N$ is the midpoint of segment $PQ$, show that $MN \parallel AD$.  %Let $N$ be the midpoint of segment $PQ$, and let $H$ be the foot of the perpendicular from $L$ to line $ND$.  Prove that line $ML$ is tangent to the circumcircle of triangle $HMN$.
+(Almost TSTST 2012) Triangle $ABC$ is inscribed in circle $\Omega$.
+The interior angle bisector of angle $A$ intersects side $BC$ and $\Omega$ at $D$ and $L$ (other than $A$),
+respectively.  Let $M$ be the midpoint of side $BC$.
+The circumcircle of triangle $ADM$ intersects sides $AB$ and $AC$ again at $Q$ and $P$ (other than $A$),
+respectively.  If $N$ is the midpoint of segment $PQ$, show that $MN \parallel AD$.
+%Let $N$ be the midpoint of segment $PQ$, and let $H$ be the foot of the perpendicular from $L$ to line $ND$.
+Prove that line $ML$ is tangent to the circumcircle of triangle $HMN$.
 
 \begin{figure}[ht]
   \centering
@@ -162,14 +173,21 @@ label("$N$", N, lsf*dir(45));
 
 
 \section{Theory \& Technique}
-Fix $\triangle ABC$, labelled counterclockwise, and let $a=BC$, $b=CA$, $c=AB$.  We'll let $[\mathcal P]$ denote the area of a polygon $\mathcal P$.
+Fix $\triangle ABC$, labelled counterclockwise, and let $a=BC$, $b=CA$, $c=AB$.
+We'll let $[\mathcal P]$ denote the area of a polygon $\mathcal P$.
 
 \subsection{Setting the Stage}
-In barycentric coordinates, points are defined with three coordinates (instead of just two), but these coordinates must sum to $1$.  The point $P = (x,y,z)$ corresponds to the sum \[ \vec P = x \vec A + y \vec B + z \vec C. \]  Of course, we immediately have $A = (1,0,0)$, $B=(0,1,0)$ and $C=(0,0,1)$.  Because $x+y+z=1$, the choice of the zero vector doesn't matter.
+In barycentric coordinates, points are defined with three coordinates (instead of just two),
+but these coordinates must sum to $1$.
+The point $P = (x,y,z)$ corresponds to the sum \[ \vec P = x \vec A + y \vec B + z \vec C.
+\]  Of course, we immediately have $A = (1,0,0)$, $B=(0,1,0)$ and $C=(0,0,1)$.
+Because $x+y+z=1$, the choice of the zero vector doesn't matter.
 
-In Cartesian coordinates, the equation of a line is of the form $Ax + By + C = 0$.  The analogous form in barycentric coordinates is as follows.
+In Cartesian coordinates, the equation of a line is of the form $Ax + By + C = 0$.
+The analogous form in barycentric coordinates is as follows.
 \begin{theorem}[Line]
-  The equation of a line in barycentric coordinates is $ux + vy + wz = 0$, where $u,v,w$ are real numbers, unique up to scaling.
+  The equation of a line in barycentric coordinates is $ux + vy + wz = 0$, where $u,v,w$ are real numbers,
+  unique up to scaling.
   \label{thm:line}
 \end{theorem}
 \begin{ques*}
@@ -196,7 +214,12 @@ In Cartesian coordinates, the equation of a line is of the form $Ax + By + C = 0
   \label{fig:area}
 \end{figure}
 
-There's a second (equivalent) definition we can use: if $P = (x,y,z)$, then $P$ is the point for which the areas\footnote{These areas are signed, so when $P$ lies on the opposite side as $A$ of $BC$, the area $[PBC]$ is considered negative.} $[PBC]$, $[PCA]$, and $[PAB]$ are in the ratio $x : y : z$.  For this reason, barycentric coordinates are sometimes called \textit{areal coordinates}.  See figure \ref{fig:area}.
+There's a second (equivalent) definition we can use: if $P = (x,y,z)$,
+then $P$ is the point for which the areas\footnote{These areas are signed,
+so when $P$ lies on the opposite side as $A$ of $BC$, the area $[PBC]$ is considered negative.} $[PBC]$,
+$[PCA]$, and $[PAB]$ are in the ratio $x : y : z$.
+For this reason, barycentric coordinates are sometimes called \textit{areal coordinates}.
+See figure \ref{fig:area}.
 
 %\begin{ques*}
 %  In figure \ref{fig:area}, what are the coordinates of the point $D$?
@@ -233,7 +256,8 @@ There's a second (equivalent) definition we can use: if $P = (x,y,z)$, then $P$ 
 \end{asy}
 \caption{The centroid $G$ of $\triangle ABC$.  $AM_A$, $BM_B$ and $CM_C$ are medians.}
 \end{figure}
-The first thing we need to find in our original problem is the coordinates of the point $M$.  While we're here, we will also look at the other two midpoints, and the centroid, denoted $G$.
+The first thing we need to find in our original problem is the coordinates of the point $M$.
+While we're here, we will also look at the other two midpoints, and the centroid, denoted $G$.
 
 \begin{ques*}
   Determine the coordinates of the midpoints of $BC$, $CA$ and $AB$.
@@ -244,10 +268,13 @@ The first thing we need to find in our original problem is the coordinates of th
 \begin{ques*}
   Determine the coordinates of the centroid $G$.
 \end{ques*}
-Notice that we managed to establish the existence of the point $G$ almost by accident; these same ideas can be modified to yield a proof of Ceva's Theorem.
+Notice that we managed to establish the existence of the point $G$ almost by accident;
+these same ideas can be modified to yield a proof of Ceva's Theorem.
 
 \subsection{The Incenter}
-The next point we need to find the coordinates of is the point $D$.  Along the way, we'll derive the angle bisector theorem.\footnote{Conversely, if you know the angle bisector theorem, you can find the coordinates of $D$ pretty quickly.  But shh!}
+The next point we need to find the coordinates of is the point $D$.
+Along the way, we'll derive the angle bisector theorem.\footnote{Conversely,
+if you know the angle bisector theorem, you can find the coordinates of $D$ pretty quickly.  But shh!}
 
 \begin{figure}[ht]
   \centering
@@ -280,10 +307,16 @@ The next point we need to find the coordinates of is the point $D$.  Along the w
 \begin{ques*}
   Show that $[IBC] : [ICA] : [IAB] = a : b : c$.
 \end{ques*}
-Using this, we can write $I = \left( \frac{a}{a+b+c} , \frac{b}{a+b+c} , \frac{c}{a+b+c} \right)$.  At this point, writing the denominators is getting cubersome, so we will abbreviate this as just $I = (a : b: c)$.  More generally, We will let $(x : y : z)$, where $x+y+z \neq 0$, denote the point $\left( \frac{x}{x+y+z}, \frac{y}{x+y+z}, \frac{z}{x+y+z} \right)$.
+Using this, we can write $I = \left( \frac{a}{a+b+c} , \frac{b}{a+b+c} , \frac{c}{a+b+c} \right)$.
+At this point, writing the denominators is getting cubersome,
+so we will abbreviate this as just $I = (a : b: c)$.
+More generally, We will let $(x : y : z)$, where $x+y+z \neq 0$,
+denote the point $\left( \frac{x}{x+y+z}, \frac{y}{x+y+z}, \frac{z}{x+y+z} \right)$.
 
 \begin{ques*}
-  Can we plug $(a : b : c)$ instead of $\left( \frac{a}{a+b+c}, \frac{b}{a+b+c}, \frac{c}{a+b+c} \right)$ into the line formula (Theorem \ref{thm:line}) and still get valid results?
+  Can we plug $(a : b : c)$ instead of
+  $\left( \frac{a}{a+b+c}, \frac{b}{a+b+c}, \frac{c}{a+b+c} \right)$ into the
+  line formula (Theorem \ref{thm:line}) and still get valid results?
 \end{ques*}
 \begin{ques*}
   What are the coordinates of point $D$?
@@ -294,22 +327,29 @@ Using this, we can write $I = \left( \frac{a}{a+b+c} , \frac{b}{a+b+c} , \frac{c
 
 
 \subsection{The Circle}
-The next thing we need to do is find the equation of the circumcircle of $\triangle ADM$.  Let's call it $\omega$.
+The next thing we need to do is find the equation of the circumcircle of $\triangle ADM$.
+Let's call it $\omega$.
 
-In Cartesian Coordinates, the general equation of a circle is $x^2 + y^2 + Ax + By + C = 0$.  The analog in barycentric coordinates is as follows:
+In Cartesian Coordinates, the general equation of a circle is $x^2 + y^2 + Ax + By + C = 0$.
+The analog in barycentric coordinates is as follows:
 \begin{theorem}[Circle]
-  The equation of a circle in barycentric coordinates has the form \[ -a^2yz - b^2zx - c^2xy + (x+y+z)(ux+vy+wz) = 0 \]
+  The equation of a circle in barycentric coordinates has the form \[ -a^2yz -
+  b^2zx - c^2xy + (x+y+z)(ux+vy+wz) = 0 \]
 \end{theorem}
-Like its Cartesian analog, this isn't in general much fun to use.  Thankfully, in barycentric coordinates, several terms die if any of $\{x,y,z\}$ are zero.
+Like its Cartesian analog, this isn't in general much fun to use.
+Thankfully, in barycentric coordinates, several terms die if any of $\{x,y,z\}$ are zero.
 
 \begin{ques*}
   Show that if a circle passes through $A=(1,0,0)$, then $u=0$.
 \end{ques*}
 \begin{ques*}
-  Again, are we allowed to plug in $(a:b:c)$ instead of $\left( \frac{a}{a+b+c} , \frac{b}{a+b+c} , \frac{c}{a+b+c} \right)$ into the circle formula?
+  Again, are we allowed to plug in $(a:b:c)$ instead of
+  $\left( \frac{a}{a+b+c} , \frac{b}{a+b+c} , \frac{c}{a+b+c} \right)$ into the circle formula?
 \end{ques*}
 
-We can get the equation of $\omega$ just as we might in Cartesian coordinates.  We know from our earlier work that it passes through the points $A=(1:0:0)$, $M=(0:1:1)$ and $D=(0:b:c)$.  If we plug each of these in, we'll get three (linear) equations in three unknowns $u,v,w$
+We can get the equation of $\omega$ just as we might in Cartesian coordinates.
+We know from our earlier work that it passes through the points $A=(1:0:0)$, $M=(0:1:1)$ and $D=(0:b:c)$.
+If we plug each of these in, we'll get three (linear) equations in three unknowns $u,v,w$
 
 \begin{ques*}
   Show that $u=0$ and that \[ v = \frac{a^2c}{2(b+c)}, \quad w = \frac{a^2b}{2(b+c)}. \]
@@ -374,7 +414,8 @@ label("$N$", N, lsf*dir(45));
 
 
 \subsection[Finding N]{Finding $N$}
-To take the midpoint of two points, simply normalize them, and take the average of their coordinates.  This is valid by the vector definition $x \vec A + y \vec B + z \vec C$.
+To take the midpoint of two points, simply normalize them, and take the average of their coordinates.
+This is valid by the vector definition $x \vec A + y \vec B + z \vec C$.
 \begin{ques*}
   Why is it important that the coordinates be normalized?
 \end{ques*}
@@ -383,7 +424,10 @@ To take the midpoint of two points, simply normalize them, and take the average 
 \end{ques*}
 
 \subsection{The Area Formula}
-We're almost done now, because we've obtained the coordinates of all the points.  All that's left to do is show that $MN \parallel AD$.  But how do we do this?  We need one last tool, the area formula.\footnote{Can you show that this theorem implies the form for the equation of a line?}
+We're almost done now, because we've obtained the coordinates of all the points.
+All that's left to do is show that $MN \parallel AD$.  But how do we do this?
+We need one last tool, the area formula.\footnote{Can you show that this theorem
+implies the form for the equation of a line?}
 \begin{theorem}[Area Formula]
   Let $P_i = \left( x_i, y_i, z_i \right)$ for $i=1,2,3$.  Then the area of $\triangle P_1P_2P_3$ is given by
   \[ [P_1P_2P_3] = [ABC] \cdot \left| \begin{array}{ccc} x_1 & y_1 & z_1 \\ x_2 & y_2 & z_2 \\ x_3 & y_3 & z_3 \end{array} \right| \]
@@ -424,7 +468,8 @@ Here's a recap of the formulae that appeared:
   \centering
   \begin{tabular}{r|p{0.35\textwidth}|p{0.45\textwidth}}
     & Cartesian & Barycentric \\ \hline
-    Definition & If $P=(x,y)$, then $\vec P = x \hat i + y \hat j$. & If $P=(x,y,z)$, where $x+y+z=1$, then $\vec P = x \vec A + y \vec B + z \vec C$. \\[\tableskip]
+    Definition & If $P=(x,y)$, then $\vec P = x \hat i + y \hat j$.
+    & If $P=(x,y,z)$, where $x+y+z=1$, then $\vec P = x \vec A + y \vec B + z \vec C$. \\[\tableskip]
     Origin & Arbitrary point $(0,0)$. & Vertices of triangle $(1,0,0)$ etc. \\[\tableskip]
     Axes & Two perpendiculars $x,y=0$. & Sides of triangle $x,y,z=0$ \\[\tableskip]
     Line & $Ax + By + C = 0$ & $ux + vy + wz = 0$ \\[\tableskip]

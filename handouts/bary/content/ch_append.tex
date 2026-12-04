@@ -6,9 +6,13 @@
 \end{quote}
 
 \section{Definitions}
-Our definition of a vector is just an arrow that points from some reference point, denoted $\vec 0$, to another point.  In this paper, we are only considering vectors in the plane (e.g. two-dimensional vectors), but the concept extends easily to multiple dimensions.  It is assumed that the reader is familiar with vector addition, the concept of magnitude, etc.
+Our definition of a vector is just an arrow that points from some reference point, denoted $\vec 0$,
+to another point.  In this paper, we are only considering vectors in the plane (e.g.
+two-dimensional vectors), but the concept extends easily to multiple dimensions.
+It is assumed that the reader is familiar with vector addition, the concept of magnitude, etc.
 
-In order to make the theory of vectors applicable to geometry, we can associate every point with the vector that points to it.
+In order to make the theory of vectors applicable to geometry,
+we can associate every point with the vector that points to it.
 
 Of particular use in the world of vectors is the dot product defined by
 \begin{definition}
@@ -25,11 +29,13 @@ The dot product has the following very nice properties:
 \end{enumerate}
 
 \begin{exercise}
-  Let $A,B,C,D$ be points in the plane.  Prove that $AC \perp BD$ if and only if $(\vec A - \vec C) \cdot (\vec B - \vec D) = 0$.
+  Let $A,B,C,D$ be points in the plane.
+  Prove that $AC \perp BD$ if and only if $(\vec A - \vec C) \cdot (\vec B - \vec D) = 0$.
 \end{exercise}
 
 \section{Triangle ABC}
-Let $ABC$ be a triangle in the plane with circumcenter $O$.  Let $\vec O = \vec 0$ be the reference point.  Then it's obvious that $|\vec A| = |\vec B| = |\vec C| = R$, where $R$ is the circumradius of the triangle.
+Let $ABC$ be a triangle in the plane with circumcenter $O$.  Let $\vec O = \vec 0$ be the reference point.
+Then it's obvious that $|\vec A| = |\vec B| = |\vec C| = R$, where $R$ is the circumradius of the triangle.
 
 Now for the key fact:
 \begin{fact}
@@ -48,10 +54,19 @@ Now for the key fact:
   the last step following by the Law of Sines.
 \end{proof}
 
-Barycentric coordinates allow us to write any point in the plane in the form $x \vec A + y \vec B + z \vec C$.  In that case, displacement vectors, points, etc. can all be written as a linear combination of $\vec A$, $\vec B$ and $\vec C$.  The above fact allows us to compute arbitrary dot products via the distributive law.  Using properties 1 and 2 above, we can construct criterion for perpendiculars and lengths; this leads to EFFT and the distance formula.
+Barycentric coordinates allow us to write any point in the plane in the form
+$x \vec A + y \vec B + z \vec C$.  In that case, displacement vectors, points, etc.
+can all be written as a linear combination of $\vec A$, $\vec B$ and $\vec C$.
+The above fact allows us to compute arbitrary dot products via the distributive law.
+Using properties 1 and 2 above, we can construct criterion for perpendiculars and lengths;
+this leads to EFFT and the distance formula.
 
 \section{Special Points}
-Again setting $\vec O = \vec 0$, we have the orthocenter\footnote{To check that this is correct, verify that $(\vec H - \vec A) \cdot (\vec B - \vec C) = 0$, implying $HA \perp BC$.} $\vec H = \vec A + \vec B + \vec C$, the centroid $\vec G = \frac{1}{3} \vec H$, and the nine-point center $\vec N = \half \vec H$.  In other words, the points on the Euler Line are very, very nice.
+Again setting $\vec O = \vec 0$, we have the orthocenter\footnote{To check that this is correct,
+verify that $(\vec H - \vec A) \cdot (\vec B - \vec C) = 0$,
+implying $HA \perp BC$.} $\vec H = \vec A + \vec B + \vec C$, the centroid $\vec G = \frac{1}{3} \vec H$,
+and the nine-point center $\vec N = \half \vec H$.
+In other words, the points on the Euler Line are very, very nice.
 
 This allows us, for example, to compute $OH^2$ as
 \begin{align*}

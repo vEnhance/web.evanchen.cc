@@ -12,11 +12,15 @@
 %\setcounter{section}{-1}
 %\section{Abstract Nonsense}
 \begin{definition*}
-  A \emph{field} is a structure in which one can add, subtract, multiply, and divide\footnote{Except for dividing by zero.}.  The operations are commutative and associative, and multiplication is distributive.
+  A \emph{field} is a structure in which one can add, subtract, multiply,
+  and divide\footnote{Except for dividing by zero.}.
+  The operations are commutative and associative, and multiplication is distributive.
 \end{definition*}
-For example, the real numbers $\RR$ and the rational numbers $\QQ$ are a field.  For any prime number $p$, $\ZZ_p$ is a field as well.  Here $\ZZ_p$ denotes the integers modulo $p$.
+For example, the real numbers $\RR$ and the rational numbers $\QQ$ are a field.
+For any prime number $p$, $\ZZ_p$ is a field as well.  Here $\ZZ_p$ denotes the integers modulo $p$.
 \begin{definition*}
-  Let $R[x_1, x_2, \dots, x_n]$ denote the set of polynomials in $n$ variables $x_1, \dots, x_n$, with coefficients in $R$.
+  Let $R[x_1, x_2, \dots, x_n]$ denote the set of polynomials in $n$ variables $x_1, \dots, x_n$,
+  with coefficients in $R$.
 \end{definition*}
 Thus $\RR[x,y]$ is the set of real polynomials in $x$ and $y$.  This includes, say, $x^2+\pi x^3y$.
 
@@ -28,16 +32,23 @@ Thus $\RR[x,y]$ is the set of real polynomials in $x$ and $y$.  This includes, s
 \setcounter{theorem}{-1}
 Consider the following ``theorem'':
 \begin{theorem}
-  Let $f \in F[x]$ be a polynomial of degree $t$.  If $S \subseteq F$ satisfies $\left\lvert S \right\rvert \ge t+1$, then \[ \exists s \in S: f(s) \neq 0. \]
+  Let $f \in F[x]$ be a polynomial of degree $t$.
+  If $S \subseteq F$ satisfies $\left\lvert S \right\rvert \ge t+1$, then \[ \exists s \in S: f(s) \neq 0. \]
 \end{theorem}
 Combinatorial nullstellensatz generalizes this to multiple variables:
 \begin{theorem}[Combinatorial Nullstellensatz]
-  Let $f \in F[x_1, x_2, \dots, x_n]$ be a polynomial of degree $t_1 + \dots + t_n$.  If $S_1, S_2, \dots, S_n$ are nonempty subsets of $F$ such that $\left\lvert S_i \right\rvert \ge t_i + 1$ for all $i$, then there exists $s_1 \in S_1$, $s_2 \in S_2$, \dots, $s_n \in S_n$ for which \[ f(s_1, s_2, \dots, s_n) \neq 0 \]
+  Let $f \in F[x_1, x_2, \dots, x_n]$ be a polynomial of degree $t_1 + \dots + t_n$.
+  If $S_1, S_2, \dots, S_n$ are nonempty subsets of $F$ such that
+  $\left\lvert S_i \right\rvert \ge t_i + 1$ for all $i$, then there exists $s_1 \in S_1$, $s_2 \in S_2$,
+  \dots, $s_n \in S_n$ for which \[ f(s_1, s_2, \dots, s_n) \neq 0 \]
   as long as the coefficient of $x_1^{t_1}x_2^{t_2}\dots x_n^{t_n}$ is nonzero.
 \end{theorem}
 Note the extra condition at the end!  The above theorems follows from the lemma:
 \begin{lemma}
-  Let $f \in F[x_1, \dots, x_n]$ be a polynomial, and $S_1, S_2, \dots, S_n$ be nonempty subsets of $F$.  If $f(s_1, s_2, \dots, s_n) = 0 \text{ for all } s_1 \in S_1, s_2 \in S_2, \dots, s_n \in S_n$ then there exist polynomials $h_1, h_2, \dots, h_n \in F[x_1, x_2, \dots, x_n]$ for which $f = \sum_{i=1}^n \left( h_i \cdot \prod_{s_i \in S_i} (x_i-s_i) \right)$.
+  Let $f \in F[x_1, \dots, x_n]$ be a polynomial, and $S_1, S_2, \dots, S_n$ be nonempty subsets of $F$.
+  If $f(s_1, s_2, \dots, s_n) = 0 \text{ for all } s_1 \in S_1, s_2 \in S_2, \dots, s_n \in S_n$ then there exist
+  polynomials $h_1, h_2, \dots, h_n \in F[x_1, x_2, \dots, x_n]$ for which
+  $f = \sum_{i=1}^n \left( h_i \cdot \prod_{s_i \in S_i} (x_i-s_i) \right)$.
 \end{lemma}
 
 \section{Problems}
