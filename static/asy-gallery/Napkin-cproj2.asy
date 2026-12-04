@@ -1,18 +1,10 @@
-import olympiad;
-import cse5;
-pointpen = black;
-pathpen = black;
-pathfontpen = black;
-anglepen = black;
-anglefontpen = black;
-pointfontsize = 9;
+import graph;
 defaultpen(fontsize(9pt));
 size(6cm); // set a reasonable default
 usepackage("amsmath");
 usepackage("amssymb");
 
 defaultpen(fontsize(11pt));
-pointfontsize=11;
 void bigbox(string L) {
 draw((-4,3)--(4,3)--(4,-3)--(-4,-3)--cycle );
 label(L, (4,3), dir(-45));

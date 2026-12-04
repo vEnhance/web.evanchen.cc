@@ -68,22 +68,7 @@
 \newenvironment{soln}{\begin{proof}[Solution]}{\end{proof}}
 \newenvironment{parlist}{\begin{inparaenum}[(i)]}{\end{inparaenum}}
 
-
-%Asy commands
-\usepackage{asymptote}
-\newcounter{asyfignum}
-\setcounter{asyfignum}{0}
-\newenvironment{fasy}
-{\stepcounter{asyfignum}
-\begin{figure}[ht]
-\centering
-\begin{asy}
-import olympiad; import cse5; import evan;
-pointpen=black; pathpen=black;
-pathfontpen=black; anglepen=black; anglefontpen=black;
-}
-{\label{fig:asyfig\theasyfignum}
-\end{figure}}%
+\usepackage{graphicx} % for \barydiagram's \includegraphics
 
 %Other Commands
 \def\ang{\angle}

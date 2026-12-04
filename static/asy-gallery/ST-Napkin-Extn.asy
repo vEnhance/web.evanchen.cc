@@ -1,26 +1,18 @@
-import olympiad;
-import cse5;
-pointpen = black;
-pathpen = black;
-pathfontpen = black;
-anglepen = black;
-anglefontpen = black;
 usepackage("amsmath");
 usepackage("amssymb");
 defaultpen(fontsize(11pt));
-pointfontsize=11;
 
 size(14cm);
 pair A = (12,30);
 pair B = -conj(A);
 pair M = midpoint(A--B);
-pair O = origin;
+pair O = (0,0);
 label("$V$", A, dir(10));
 draw(A--O--B);
 
 fill(A--O--B--cycle, opacity(0.3)+palecyan);
 
-label("$V_0 = \varnothing$", origin, dir(-20));
+label("$V_0 = \varnothing$", O, dir(-20));
 label("$V_1 = \{\varnothing\}$", 0.05*A, dir(0));
 label("$V_2 = \{\varnothing, \{\varnothing\} \}$", 0.10*A, dir(0));
 
