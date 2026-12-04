@@ -134,6 +134,13 @@ on my YouTube channel (<https://www.youtube.com/@OlympicMathTutor>).
 With over five years of experience in IMO training and strong knowledge of
 AIME and AMC preparation, I'm ready to help you reach your goals.
 
+## {{ hl("michael", "Michael Luo") }}
+
+- Contact: $\text{luomichaelcunhao}\texttt{@}\text{gmail}{.}\text{com}$
+- Open to 1:1 lessons.
+
+In exchange for your soul, I will teach you to complex bash.
+
 ## {{ hl("soroush", "Soroush Rezaei") }}
 
 - Contact: $\text{soroush.rezaei78}@\text{gmail}{.}\text{com}$
@@ -149,10 +156,3 @@ a teaching style. More precisely, my teaching style focuses on ideas. In my
 classes, by teaching classified ideas, you will achieve proper mastery in
 problem-solving and in more advanced levels, you will also learn how to
 create new ideas!
-
-## {{ hl("michael", "Michael Luo") }}
-
-- Contact: $\text{luomichaelcunhao}\texttt{@}\text{gmail}{.}\text{com}$
-- Open to 1:1 lessons.
-
-In exchange for your soul, I will teach you to complex bash.
