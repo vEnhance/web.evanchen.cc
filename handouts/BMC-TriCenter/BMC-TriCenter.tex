@@ -36,10 +36,10 @@
   \begin{center}
     \begin{asy}
       size(4cm);
-      pair O = Drawing("O", origin, dir(225));
-      pair P1 = Drawing("P_1", dir(40), dir(40));
-      pair P2 = Drawing("P_2", dir(130), dir(130));
-      pair P3 = Drawing("P_3", dir(-80), dir(-80));
+      pair O = origin; dot("$O$", O, dir(225));
+      pair P1 = dir(40); dot("$P_1$", P1, dir(40));
+      pair P2 = dir(130); dot("$P_2$", P2, dir(130));
+      pair P3 = dir(-80); dot("$P_3$", P3, dir(-80));
       draw(O--P1);
       draw(O--P2);
       draw(O--P3);
@@ -51,12 +51,12 @@
   \begin{center}
     \begin{asy}
       size(5cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
-      pair P1 = Drawing("P_1", dir(90)*0.8, dir(75));
-      pair P2 = Drawing("P_2", dir(90)*0.1, dir(45));
-      pair P3 = Drawing("P_3", dir(90)*(-0.3), dir(-45));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
+      pair P1 = dir(90)*0.8; dot("$P_1$", P1, dir(75));
+      pair P2 = dir(90)*0.1; dot("$P_2$", P2, dir(45));
+      pair P3 = dir(90)*(-0.3); dot("$P_3$", P3, dir(-45));
       draw(B--P1--C, dotted);
       draw(A--B--C--cycle, heavyred);
     \end{asy}
@@ -70,14 +70,14 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
-      pair P1 = Drawing("P_1", incenter(A,B,C), dir(-90));
-      pair P2 = Drawing("P_2", extension(A,P1,B,C), dir(-90));
-      draw(foot(P1,A,B)--P1--foot(P1,A,C), dashed);
-      draw(foot(P2,A,B)--P2--foot(P2,A,C), dashed);
+      pair P1 = incenter(A,B,C); dot("$P_1$", P1, dir(-90));
+      pair P2 = extension(A,P1,B,C); dot("$P_2$", P2, dir(-90));
+      draw(projection(A, B)*P1--P1--projection(A, C)*P1, dashed);
+      draw(projection(A, B)*P2--P2--projection(A, C)*P2, dashed);
     \end{asy}
   \end{center}
   \label{game:incenter}
@@ -91,12 +91,12 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
-      pair P1 = Drawing("P_1", centroid(A,B,C), dir(-90));
-      pair P2 = Drawing("P_2", midpoint(B--C), dir(-90));
+      pair P1 = centroid(A,B,C); dot("$P_1$", P1, dir(-90));
+      pair P2 = midpoint(B--C); dot("$P_2$", P2, dir(-90));
       draw(A--P1--B, dashed);
       draw(A--P1--C, dashed);
     \end{asy}
@@ -111,13 +111,13 @@
 %    \begin{asy}
 %      size(6cm);
 %      draw(unitcircle);
-%      pair A = Drawing("A", (-1,0), dir(180));
-%      pair P1 = Drawing("P_1", dir(80), dir(80));
-%      pair P2 = Drawing("P_2", dir(10), dir(10));
-%      pair P3 = Drawing("P_3", dir(-40), dir(-40));
-%      pair M1 = Drawing("M_1", midpoint(Drawing(A--P1)), dir(140));
-%      pair M2 = Drawing("M_2", midpoint(Drawing(A--P2)), dir(100));
-%      pair M3 = Drawing("M_3", midpoint(Drawing(A--P3)), dir(100));
+%      pair A = (-1,0); dot("$A$", A, dir(180));
+%      pair P1 = dir(80); dot("$P_1$", P1, dir(80));
+%      pair P2 = dir(10); dot("$P_2$", P2, dir(10));
+%      pair P3 = dir(-40); dot("$P_3$", P3, dir(-40));
+%      draw(A--P1); pair M1 = midpoint(A--P1); dot("$M_1$", M1, dir(140));
+%      draw(A--P2); pair M2 = midpoint(A--P2); dot("$M_2$", M2, dir(100));
+%      draw(A--P3); pair M3 = midpoint(A--P3); dot("$M_3$", M3, dir(100));
 %    \end{asy}
 %  \end{center}
 %  \label{game:homotangent}
@@ -130,13 +130,13 @@
     \begin{asy}
       size(6cm);
       draw(unitcircle, blue);
-      pair A = Drawing("A", (-0.6,0), dir(140));
-      pair P1 = Drawing("P_1", dir(80), dir(80));
-      pair P2 = Drawing("P_2", dir(10), dir(10));
-      pair P3 = Drawing("P_3", dir(230), dir(230));
-      pair M1 = Drawing("M_1", midpoint(Drawing(A--P1)), dir(140));
-      pair M2 = Drawing("M_2", midpoint(Drawing(A--P2)), dir(100));
-      pair M3 = Drawing("M_3", midpoint(Drawing(A--P3)), dir(10));
+      pair A = (-0.6,0); dot("$A$", A, dir(140));
+      pair P1 = dir(80); dot("$P_1$", P1, dir(80));
+      pair P2 = dir(10); dot("$P_2$", P2, dir(10));
+      pair P3 = dir(230); dot("$P_3$", P3, dir(230));
+      draw(A--P1); pair M1 = midpoint(A--P1); dot("$M_1$", M1, dir(140));
+      draw(A--P2); pair M2 = midpoint(A--P2); dot("$M_2$", M2, dir(100));
+      draw(A--P3); pair M3 = midpoint(A--P3); dot("$M_3$", M3, dir(10));
     \end{asy}
   \end{center}
   \label{game:homocircle}
@@ -150,12 +150,12 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
       draw(unitcircle, blue);
-      pair O = Drawing("O", origin, dir(45));
+      pair O = origin; dot("$O$", O, dir(45));
       draw(O--A); draw(O--B); draw(O--C);
       draw(O--(B+C)/2, dotted);
       draw(O--(C+A)/2, dotted);
@@ -167,14 +167,14 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
-      pair G = Drawing("G", (A+B+C)/3, 1.4*dir(80));
-      draw(A--Drawing(midpoint(B--C)), dashed);
-      draw(B--Drawing(midpoint(C--A)), dashed);
-      draw(C--Drawing(midpoint(A--B)), dashed);
+      pair G = (A+B+C)/3; dot("$G$", G, 1.4*dir(80));
+      dot(midpoint(B--C)); draw(A--midpoint(B--C), dashed);
+      dot(midpoint(C--A)); draw(B--midpoint(C--A), dashed);
+      dot(midpoint(A--B)); draw(C--midpoint(A--B), dashed);
     \end{asy}
   \end{center}
 
@@ -184,18 +184,18 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
       draw(incircle(A,B,C), blue);
-      pair I = Drawing("I", incenter(A,B,C), dir(80));
+      pair I = incenter(A,B,C); dot("$I$", I, dir(80));
       draw(A--I, dashed);
       draw(B--I, dashed);
       draw(C--I, dashed);
-      draw(I--Drawing(foot(I,B,C)), dotted);
-      draw(I--Drawing(foot(I,C,A)), dotted);
-      draw(I--Drawing(foot(I,A,B)), dotted);
+      dot(projection(B, C)*I); draw(I--projection(B, C)*I, dotted);
+      dot(projection(C, A)*I); draw(I--projection(C, A)*I, dotted);
+      dot(projection(A, B)*I); draw(I--projection(A, B)*I, dotted);
     \end{asy}
   \end{center}
 
@@ -203,14 +203,14 @@
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
-      draw(A--Drawing(foot(A,B,C)));
-      draw(B--Drawing(foot(B,C,A)));
-      draw(C--Drawing(foot(C,A,B)));
-      pair H = Drawing("H", orthocenter(A,B,C), dir(70)*2);
+      dot(projection(B, C)*A); draw(A--projection(B, C)*A);
+      dot(projection(C, A)*B); draw(B--projection(C, A)*B);
+      dot(projection(A, B)*C); draw(C--projection(A, B)*C);
+      pair H = orthocenter(A,B,C); dot("$H$", H, dir(70)*2);
     \end{asy}
   \end{center}
 \end{multicols}
@@ -245,13 +245,13 @@ In words:
   \begin{center}
     \begin{asy}
       size(6cm);
-      pair A = Drawing("A", dir(110), dir(110));
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair A = dir(110); dot("$A$", A, dir(110));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(A--B--C--cycle, heavyred);
-      pair P1 = Drawing("P_1", orthocenter(A,B,C), dir(90));
-      pair P2 = Drawing("P_2", -B*C/A, dir(-90));
-      pair P3 = Drawing("P_3", -A, dir(-90));
+      pair P1 = orthocenter(A,B,C); dot("$P_1$", P1, dir(90));
+      pair P2 = -B*C/A; dot("$P_2$", P2, dir(-90));
+      pair P3 = -A; dot("$P_3$", P3, dir(-90));
       draw(B--P1--C, dashed);
       draw(B--P2--C, dashed);
       draw(B--P3--C, dashed);
@@ -282,10 +282,10 @@ Some hints for the above game:
     pair X = dir(210);
     pair Y = dir(330);
     pair B = dir( 50);
-    Drawing("A", A, A);
-    Drawing("B", B, B);
-    Drawing("X", X, X);
-    Drawing("Y", Y, Y);
+    dot("$A$", A, A);
+    dot("$B$", B, B);
+    dot("$X$", X, X);
+    dot("$Y$", Y, Y);
     draw(X--A--Y);
     draw(X--B--Y);
     draw(anglemark(X,A,Y));
@@ -294,12 +294,12 @@ Some hints for the above game:
   \quad
   \begin{asy}
     size(6cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
     draw(A--B--C--cycle);
     draw(unitcircle, blue);
-    pair O = Drawing("O", origin, dir(50));
+    pair O = origin; dot("$O$", O, dir(50));
     draw(B--O--C);
     draw(O--A, dotted);
     markscalefactor *= 0.7;
@@ -315,10 +315,10 @@ Some hints for the above game:
     pair X = dir(210);
     pair Y = dir(330);
     pair B = dir(280);
-    Drawing("A", A, A);
-    Drawing("B", B, B);
-    Drawing("X", X, X);
-    Drawing("Y", Y, Y);
+    dot("$A$", A, A);
+    dot("$B$", B, B);
+    dot("$X$", X, X);
+    dot("$Y$", Y, Y);
     draw(X--A--Y);
     draw(X--B--Y);
     draw(anglemark(X,A,Y));
@@ -357,28 +357,28 @@ What happens when we combine \Cref{game:homocircle} and \Cref{game:orthoflip}?
 \begin{center}
   \begin{asy}
     size(12cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
     draw(A--B--C--cycle);
     draw(unitcircle, blue);
-    pair H = Drawing("H", orthocenter(A,B,C), dir(45));
-    pair A1 = Drawing("A_1", -B*C/A, dir(B+C));
-    pair B1 = Drawing("B_1", -C*A/B, dir(C+A));
-    pair C1 = Drawing("C_1", -A*B/C, dir(A+B));
-    pair A2 = Drawing("A_2", -A, dir(B+C));
-    pair B2 = Drawing("B_2", -B, dir(C+A));
-    pair C2 = Drawing("C_2", -C, dir(A+B));
+    pair H = orthocenter(A,B,C); dot("$H$", H, dir(45));
+    pair A1 = -B*C/A; dot("$A_1$", A1, dir(B+C));
+    pair B1 = -C*A/B; dot("$B_1$", B1, dir(C+A));
+    pair C1 = -A*B/C; dot("$C_1$", C1, dir(A+B));
+    pair A2 = -A; dot("$A_2$", A2, dir(B+C));
+    pair B2 = -B; dot("$B_2$", B2, dir(C+A));
+    pair C2 = -C; dot("$C_2$", C2, dir(A+B));
 
-    pair M_A = Drawing("M_A", (B+C)/2, dir(B+C));
-    pair M_B = Drawing("M_B", (C+A)/2, dir(C+A));
-    pair M_C = Drawing("M_C", (A+B)/2, dir(A+B));
-    pair D = Drawing("D", foot(A,B,C), dir(-A));
-    pair E = Drawing("E", foot(B,C,A), dir(-B));
-    pair F = Drawing("F", foot(C,A,B), dir(-C));
-    pair H_A = Drawing(A+(B+C)/2);
-    pair H_B = Drawing(B+(C+A)/2);
-    pair H_C = Drawing(C+(A+B)/2);
+    pair M_A = (B+C)/2; dot("$M_A$", M_A, dir(B+C));
+    pair M_B = (C+A)/2; dot("$M_B$", M_B, dir(C+A));
+    pair M_C = (A+B)/2; dot("$M_C$", M_C, dir(A+B));
+    pair D = projection(B, C)*A; dot("$D$", D, dir(-A));
+    pair E = projection(C, A)*B; dot("$E$", E, dir(-B));
+    pair F = projection(A, B)*C; dot("$F$", F, dir(-C));
+    pair H_A = A+(B+C)/2; dot(H_A);
+    pair H_B = B+(C+A)/2; dot(H_B);
+    pair H_C = C+(A+B)/2; dot(H_C);
     draw(circumcircle(D,E,F), dashed+red);
     draw(A--A1);
     draw(B--B1);
@@ -387,8 +387,8 @@ What happens when we combine \Cref{game:homocircle} and \Cref{game:orthoflip}?
     draw(H--B2, dotted);
     draw(H--C2, dotted);
 
-    pair O = Drawing("O", origin, dir(45));
-    pair N9 = Drawing("N_9", midpoint(O--H), dir(65));
+    pair O = origin; dot("$O$", O, dir(45));
+    pair N9 = midpoint(O--H); dot("$N_9$", N9, dir(65));
     draw(H--O, dotted);
   \end{asy}
 \end{center}
@@ -410,27 +410,27 @@ Now let $\overline{AM_A}$ intersect $\overline{OH}$ at $S$.
 \begin{center}
   \begin{asy}
     size(12cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
     draw(A--B--C--cycle, blue);
-    pair H = Drawing("H", orthocenter(A,B,C), dir(45));
+    pair H = orthocenter(A,B,C); dot("$H$", H, dir(45));
 
-    pair M_A = Drawing("M_A", (B+C)/2, dir(B+C));
-    pair M_B = Drawing("M_B", (C+A)/2, dir(C+A));
-    pair M_C = Drawing("M_C", (A+B)/2, dir(A+B));
-    pair D = Drawing("D", foot(A,B,C), dir(-A));
-    pair E = Drawing("E", foot(B,C,A), dir(-B));
-    pair F = Drawing("F", foot(C,A,B), dir(-C));
-    pair H_A = Drawing(A+(B+C)/2);
-    pair H_B = Drawing(B+(C+A)/2);
-    pair H_C = Drawing(C+(A+B)/2);
+    pair M_A = (B+C)/2; dot("$M_A$", M_A, dir(B+C));
+    pair M_B = (C+A)/2; dot("$M_B$", M_B, dir(C+A));
+    pair M_C = (A+B)/2; dot("$M_C$", M_C, dir(A+B));
+    pair D = projection(B, C)*A; dot("$D$", D, dir(-A));
+    pair E = projection(C, A)*B; dot("$E$", E, dir(-B));
+    pair F = projection(A, B)*C; dot("$F$", F, dir(-C));
+    pair H_A = A+(B+C)/2; dot(H_A);
+    pair H_B = B+(C+A)/2; dot(H_B);
+    pair H_C = C+(A+B)/2; dot(H_C);
     draw(circumcircle(D,E,F), dashed+red);
 
-    pair O = Drawing("O", origin, dir(45));
+    pair O = origin; dot("$O$", O, dir(45));
     draw(H--O, dotted+heavycyan);
 
-    pair S = Drawing("S", centroid(A,B,C), dir(65));
+    pair S = centroid(A,B,C); dot("$S$", S, dir(65));
     draw(A--H, heavycyan);
     draw(A--M_A, heavycyan);
     draw(O--M_A, heavycyan);
@@ -469,22 +469,22 @@ So, what is $S$?
   \begin{center}
     \begin{asy}
       size(7cm);
-      pair B = Drawing("B", dir(210), dir(210));
-      pair C = Drawing("C", dir(330), dir(330));
+      pair B = dir(210); dot("$B$", B, dir(210));
+      pair C = dir(330); dot("$C$", C, dir(330));
       draw(unitcircle, blue);
       draw(B--C, blue);
 
-      pair A1 = Drawing("A_1", dir(130), dir(130));
+      pair A1 = dir(130); dot("$A_1$", A1, dir(130));
       draw(B--A1--C);
-      pair I1 = Drawing("I_1", incenter(A1,B,C), dir(A1));
+      pair I1 = incenter(A1,B,C); dot("$I_1$", I1, dir(A1));
 
-      pair A2 = Drawing("A_2", dir(80), dir(80));
+      pair A2 = dir(80); dot("$A_2$", A2, dir(80));
       draw(B--A2--C);
-      pair I2 = Drawing("I_2", incenter(A2,B,C), dir(A2));
+      pair I2 = incenter(A2,B,C); dot("$I_2$", I2, dir(A2));
 
-      pair A3 = Drawing("A_3", dir(40), dir(40));
+      pair A3 = dir(40); dot("$A_3$", A3, dir(40));
       draw(B--A3--C);
-      pair I3 = Drawing("I_3", incenter(A3,B,C), dir(A3));
+      pair I3 = incenter(A3,B,C); dot("$I_3$", I3, dir(A3));
     \end{asy}
   \end{center}
   Can you prove it?
@@ -508,7 +508,7 @@ Then we get the following result.
     draw(unitcircle);
     pair L = dir(270);
     pair I_A = 2*L-I;
-    draw(CP(L, I), blue);
+    draw(circle(L, abs(I-L)), blue);
 
     draw(A--I_A, dotted);
 
@@ -536,18 +536,18 @@ What happens if we add in all the excenters?
     pair A = dir(130);
     pair B = dir(210);
     pair C = dir(330);
-    pair I = Drawing("I", incenter(A, B, C), dir(45));
+    pair I = incenter(A, B, C); dot("$I$", I, dir(45));
     draw(A--B--C--cycle);
     draw(unitcircle, blue+dashed);
-    Drawing("A", A, A);
-    Drawing("B", B, B);
-    Drawing("C", C, C);
-    pair M_A = Drawing("M_A", dir(270), dir(225));
-    pair M_B = Drawing("M_B", dir(50), dir(100));
-    pair M_C = Drawing("M_C", dir(170), dir(200));
-    pair I_A = Drawing("I_A", 2*M_A-I, dir(I-A));
-    pair I_B = Drawing("I_B", 2*M_B-I, dir(I-B));
-    pair I_C = Drawing("I_C", 2*M_C-I, dir(I-C));
+    dot("$A$", A, A);
+    dot("$B$", B, B);
+    dot("$C$", C, C);
+    pair M_A = dir(270); dot("$M_A$", M_A, dir(225));
+    pair M_B = dir(50); dot("$M_B$", M_B, dir(100));
+    pair M_C = dir(170); dot("$M_C$", M_C, dir(200));
+    pair I_A = 2*M_A-I; dot("$I_A$", I_A, dir(I-A));
+    pair I_B = 2*M_B-I; dot("$I_B$", I_B, dir(I-B));
+    pair I_C = 2*M_C-I; dot("$I_C$", I_C, dir(I-C));
 
     draw(I_A--I_B--I_C--cycle, heavyred);
     draw(A--I_A);
@@ -567,13 +567,13 @@ What happens if we add in all the excenters?
 %  \end{theorem}
 %  \begin{center}
 %    \begin{asy}
-%      pair A = Drawing("A", dir(130), dir(130));
-%      pair B = Drawing("B", dir(210), dir(210));
-%      pair C = Drawing("C", dir(330), dir(330));
+%      pair A = dir(130); dot("$A$", A, dir(130));
+%      pair B = dir(210); dot("$B$", B, dir(210));
+%      pair C = dir(330); dot("$C$", C, dir(330));
 %      draw(A--B--C--cycle);
 %      draw(unitcircle);
-%      pair M = Drawing("M", midpoint(B--C), dir(-90));
-%      pair X = Drawing("X", 2*B*C/(B+C), dir(-90));
+%      pair M = midpoint(B--C); dot("$M$", M, dir(-90));
+%      pair X = 2*B*C/(B+C); dot("$X$", X, dir(-90));
 %      draw(B--X--C);
 %      draw(X--A--M);
 %      draw(anglemark(B,A,X));
@@ -588,16 +588,16 @@ What happens if we add in all the excenters?
 %    \begin{asy}
 %      draw(unitcircle);
 %      pair A,B,C,D,E,F;
-%      A = Drawing(dir(100));
-%      B = Drawing(dir(210));
-%      C = Drawing(dir(30));
-%      D = Drawing(dir(260));
-%      E = Drawing(dir(140));
-%      F = Drawing(dir(350));
+%      A = dir(100); dot(A);
+%      B = dir(210); dot(B);
+%      C = dir(30); dot(C);
+%      D = dir(260); dot(D);
+%      E = dir(140); dot(E);
+%      F = dir(350); dot(F);
 %      draw(A--B--C--D--E--F--cycle);
-%      pair X = Drawing("X", extension(A,B,D,E), dir(180));
-%      pair Y = Drawing("Y", extension(B,C,E,F), dir(90));
-%      pair Z = Drawing("Z", extension(C,D,F,A), dir(0));
+%      pair X = extension(A,B,D,E); dot("$X$", X, dir(180));
+%      pair Y = extension(B,C,E,F); dot("$Y$", Y, dir(90));
+%      pair Z = extension(C,D,F,A); dot("$Z$", Z, dir(0));
 %      draw(X--Z, dashed);
 %    \end{asy}
 %  \end{center}
@@ -608,25 +608,25 @@ What happens if we add in all the excenters?
 \begin{center}
   \begin{asy}
     size(6cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
-    pair M = Drawing("M", dir(-80), dir(-80));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
+    pair M = dir(-80); dot("$M$", M, dir(-80));
     draw(A--B--C--cycle, heavyred+1);
     pair O = circumcenter(A,B,C);
     pair I = incenter(A,B,C);
     draw(unitcircle, blue);
     draw(incircle(A,B,C), blue+1);
     pair L = dir(90);
-    pair T = Drawing("T", 2*foot(O,I,L)-L, dir(I-L));
+    pair T = -L+2*(projection(L, I)*O); dot("$T$", T, dir(I-L));
     real pow = inradius(A,B,C)*inradius(A,B,C);
     pair Mc = I+pow/conj(M-I);
     pair[] K = intersectionpoints(incircle(A,B,C),
-      Line(Mc-(M-I)*dir(90), Mc+(M-I)*dir(90)));
+      line(Mc, Mc+(M-I)*dir(90)));
     pair K1 = K[1];
     pair K2 = K[0];
-    pair X1 = Drawing("X_1", extension(K1,M,B,C), dir(-45));
-    pair X2 = Drawing("X_2", extension(K2,M,B,C), dir(225));
+    pair X1 = extension(K1,M,B,C); dot("$X_1$", X1, dir(-45));
+    pair X2 = extension(K2,M,B,C); dot("$X_2$", X2, dir(225));
     draw(K1--M--K2, darkgreen);
     pair MB = dir(40);
     pair MC = dir(160);
@@ -654,55 +654,55 @@ hiding somewhere in there.)
 \begin{center}
   \begin{asy}
     size(16cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
-    pair M = Drawing("M", dir(-80), dir(-80));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
+    pair M = dir(-80); dot("$M$", M, dir(-80));
     draw(A--B--C--cycle, heavyred+1);
     pair O = circumcenter(A,B,C);
     pair I = incenter(A,B,C);
     draw(unitcircle, blue);
     draw(incircle(A,B,C), blue+1);
-    pair L = Drawing("L", dir(90), dir(90));
-    pair D = Drawing("D", foot(I,B,C), dir(B+C));
-    pair E = Drawing("E", foot(I,C,A), dir(C+A));
-    pair F = Drawing("F", foot(I,A,B), dir(A+B));
-    pair H = Drawing("H", orthocenter(D,E,F), dir(160));
-    draw(D--Drawing(foot(D,E,F)), darkmagenta);
+    pair L = dir(90); dot("$L$", L, dir(90));
+    pair D = projection(B, C)*I; dot("$D$", D, dir(B+C));
+    pair E = projection(C, A)*I; dot("$E$", E, dir(C+A));
+    pair F = projection(A, B)*I; dot("$F$", F, dir(A+B));
+    pair H = orthocenter(D,E,F); dot("$H$", H, dir(160));
+    dot(projection(E, F)*D); draw(D--projection(E, F)*D, darkmagenta);
     draw(D--E--F--cycle, blue+1);
-    pair T = Drawing("T", 2*foot(O,I,L)-L, dir(I-L));
-    pair Ac = Drawing("A^\ast", (E+F)/2, dir(60));
-    pair Bc = Drawing("B^\ast", (F+D)/2, dir(B-I));
-    pair Cc = Drawing("C^\ast", (D+E)/2, dir(0));
+    pair T = -L+2*(projection(L, I)*O); dot("$T$", T, dir(I-L));
+    pair Ac = (E+F)/2; dot("$A^\ast$", Ac, dir(60));
+    pair Bc = (F+D)/2; dot("$B^\ast$", Bc, dir(B-I));
+    pair Cc = (D+E)/2; dot("$C^\ast$", Cc, dir(0));
     draw(circumcircle(Ac,Bc,Cc), heavycyan+1);
     real pow = inradius(A,B,C)*inradius(A,B,C);
-    pair Mc = Drawing("M^\ast", I+pow/conj(M-I), dir(100)*1.5);
-    pair Lc = Drawing("L^\ast", I+pow/conj(L-I), dir( 10)*1.5);
-    pair Tc = Drawing("T^\ast", I+pow/conj(T-I), dir(110)*1.5);
-    Drawing("I", I, dir(45));
+    pair Mc = I+pow/conj(M-I); dot("$M^\ast$", Mc, dir(100)*1.5);
+    pair Lc = I+pow/conj(L-I); dot("$L^\ast$", Lc, dir( 10)*1.5);
+    pair Tc = I+pow/conj(T-I); dot("$T^\ast$", Tc, dir(110)*1.5);
+    dot("$I$", I, dir(45));
     draw(Ac--Bc--Cc--cycle, heavycyan);
     pair[] K = intersectionpoints(incircle(A,B,C),
-      Line(Mc-(M-I)*dir(90), Mc+(M-I)*dir(90)));
-    pair K1 = Drawing("K_1", K[1], dir(K[1]-K[0]));
-    pair K2 = Drawing("K_2", K[0], dir(K[0]-K[1]));
-    pair X1 = Drawing("X_1", extension(K1,M,B,C), dir(-45));
-    pair X2 = Drawing("X_2", extension(K2,M,B,C), dir(225));
-    pair X1c = Drawing("X_1^\ast", (D+K1)/2, dir(100));
-    pair X2c = Drawing("X_2^\ast", (D+K2)/2, dir(80));
+      line(Mc, Mc+(M-I)*dir(90)));
+    pair K1 = K[1]; dot("$K_1$", K1, dir(K[1]-K[0]));
+    pair K2 = K[0]; dot("$K_2$", K2, dir(K[0]-K[1]));
+    pair X1 = extension(K1,M,B,C); dot("$X_1$", X1, dir(-45));
+    pair X2 = extension(K2,M,B,C); dot("$X_2$", X2, dir(225));
+    pair X1c = (D+K1)/2; dot("$X_1^\ast$", X1c, dir(100));
+    pair X2c = (D+K2)/2; dot("$X_2^\ast$", X2c, dir(80));
     draw(K1--D--K2, darkgreen);
     draw(K1--M--K2, darkgreen);
     draw(K1--K2, darkgreen);
     draw(Ac--Lc, darkmagenta);
     draw(L--T, green+dashed);
     draw(I--A, green+dashed);
-    pair Dp = Drawing("D'", 2*Mc-D, dir(115));
+    pair Dp = 2*Mc-D; dot("$D'$", Dp, dir(115));
     draw(D--Dp, dotted);
-    pair Hp = Drawing("H'", 2*Mc-H, dir(-20));
+    pair Hp = 2*Mc-H; dot("$H'$", Hp, dir(-20));
     draw(H--Hp, dotted);
-    pair MB = Drawing("M_B", dir(40), dir(40));
-    pair MC = Drawing("M_C", dir(160), dir(160));
-    pair TB = Drawing("T_B", extension(T,MC,A,B), dir(F-I));
-    pair TC = Drawing("T_C", extension(T,MB,A,C), dir(E-I));
+    pair MB = dir(40); dot("$M_B$", MB, dir(40));
+    pair MC = dir(160); dot("$M_C$", MC, dir(160));
+    pair TB = extension(T,MC,A,B); dot("$T_B$", TB, dir(F-I));
+    pair TC = extension(T,MB,A,C); dot("$T_C$", TC, dir(E-I));
     draw(circumcircle(TB, TC, T), heavygreen);
     draw(T--MC--C, orange+dashed);
     draw(T--MB--B, orange+dashed);

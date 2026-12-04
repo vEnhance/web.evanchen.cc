@@ -7,13 +7,13 @@ draw(A--B--C--cycle, heavygreen);
 pair H = orthocenter(A, B, C);
 pair M = midpoint(B--C);
 pair I = incenter(A, B, C);
-pair W = foot(H, A, I);
+pair W = projection(A, I)*H;
 pair D = extension(W, H, A, B);
 pair E = extension(W, H, A, C);
 draw(D--E, blue);
 
-pair Y = foot(B, A, C);
-pair Z = foot(C, A, B);
+pair Y = projection(A, C)*B;
+pair Z = projection(A, B)*C;
 // draw(B--Y, dotted);
 // draw(C--Z, dotted);
 

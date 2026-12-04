@@ -64,9 +64,8 @@
 
   pen pointpen = black;
   pen pathpen = black;
-  pair D(pair p, pen q=pointpen) { return Drawing("", p, plain.S, q); }
-  path D(path p, pen q=pathpen, arrowbar ar=None) { return Drawing(p, q, ar); }
-  pair IntersectionPoint(path p, path q, int m=0) { return m == 0 ? IP(p, q) : OP(p, q); }
+  pair D(pair p, pen q=pointpen) { dot(p, q); return p; }
+  path D(path p, pen q=pathpen, arrowbar ar=None) { draw(p, q, ar); return p; }
 \end{asydef}
 
 \ihead{Barycentric Coordinates}
@@ -99,7 +98,7 @@ In this lecture, we will present these tools ``on the fly'' as they appear in a 
 \begin{figure}[ht]
   \centering
   \begin{asy}
-size(7cm); real lsf=0.9001; real lisf=2011.0; defaultpen(fontsize(8pt));
+size(7cm); real lsf=0.9001; defaultpen(fontsize(8pt));
 
 /* Initialize Objects */
 pair A = (-5.0, 6.0);
@@ -109,13 +108,13 @@ path c = A--B;
 path a = B--C;
 path b = C--A;
 pair M = midpoint(a);
-pair D = IntersectionPoint(Line(A,bisectorpoint(B,A,C),lisf),a);
+pair D = extension(A,bisectorpoint(B,A,C),B,C);
 circle w = circumcircle(A,D,M);
 pair Q = secondIntersection(w,A,B);
 pair P = secondIntersection(w,A,C);
-pair L = IntersectionPoint(Line(A,D,lisf),Line(midpoint(relpoint(a, 0)--relpoint(a, 1)),bisectorpoint(relpoint(a, 0),relpoint(a, 1)),lisf));
+pair L = extension(A,D,M,bisectorpoint(B,C));
 pair N = midpoint(P--Q);
-pair H = foot(L,N,D);
+pair H = projection(N, D)*L;
 
 /* Draw objects */
 dot(A);
@@ -187,11 +186,11 @@ In Cartesian coordinates, the equation of a line is of the form $Ax + By + C = 0
   fill(P--B--C--cycle, green);
   fill(P--C--A--cycle, cyan);
   fill(P--A--B--cycle, lightmagenta);
-  D(A); MP("A",(-0.97,2.04),NE*lsf); D(B); MP("B",(-1.97,-0.96),NW*lsf); D(C); MP("C",(2.03,-0.96),NE*lsf); D(P); MP("P",(-0.23,0.17),dir(70)*lsf); D(D); MP("D",(0.22,-0.96),NE*lsf); D(E); MP("E",(0.46,0.61),NE*lsf); MP("F",(-1.4,0.76),NW*lsf); D(F);
+  D(A); label("$A$",(-0.97,2.04),NE*lsf); D(B); label("$B$",(-1.97,-0.96),NW*lsf); D(C); label("$C$",(2.03,-0.96),NE*lsf); D(P); label("$P$",(-0.23,0.17),dir(70)*lsf); D(D); label("$D$",(0.22,-0.96),NE*lsf); D(E); label("$E$",(0.46,0.61),NE*lsf); label("$F$",(-1.4,0.76),NW*lsf); D(F);
   D(A--B,zzttqq); D(B--C,zzttqq); D(C--A,zzttqq); D(A--P); D(P--B); D(P--C); D(P--(0.43,0.57),linetype("4 4")); D(P--D,linetype("4 4")); D(P--F,linetype("4 4"));
-  MP("x",incenter(P,B,C));
-  MP("y",centroid(P,C,A));
-  MP("z",incenter(P,A,B));
+  label("$x$", incenter(P,B,C), dir(270));
+  label("$y$", centroid(P,C,A), dir(270));
+  label("$z$", incenter(P,A,B), dir(270));
   \end{asy}
   \caption{Areas and barycentrics}
   \label{fig:area}
@@ -224,13 +223,13 @@ There's a second (equivalent) definition we can use: if $P = (x,y,z)$, then $P$ 
   add(pathticks(A--M_C, 3));
   add(pathticks(B--M_C, 3));
 
-  MP("A", A, dir(45));
-  MP("B", B, dir(135));
-  MP("C", C, dir(45));
-  MP("M_A", M_A, dir(45));
-  MP("M_B", M_B, dir(45));
-  MP("M_C", M_C, dir(135));
-  MP("G", G, dir(65)*2);
+  label("$A$", A, dir(45));
+  label("$B$", B, dir(135));
+  label("$C$", C, dir(45));
+  label("$M_A$", M_A, dir(45));
+  label("$M_B$", M_B, dir(45));
+  label("$M_C$", M_C, dir(135));
+  label("$G$", G, dir(65)*2);
 \end{asy}
 \caption{The centroid $G$ of $\triangle ABC$.  $AM_A$, $BM_B$ and $CM_C$ are medians.}
 \end{figure}
@@ -263,17 +262,17 @@ The next point we need to find the coordinates of is the point $D$.  Along the w
   D(A); D(B); D(C); D(I);
 
   D(incircle(A,B,C), grey);
-  D(I--foot(I,B,C), grey);
-  D(I--foot(I,C,A), grey);
-  D(I--foot(I,A,B), grey);
-  D(rightanglemark(I,foot(I,B,C),C), grey);
-  D(rightanglemark(I,foot(I,C,A),A), grey);
-  D(rightanglemark(I,foot(I,A,B),B), grey);
+  D(I--projection(B, C)*I, grey);
+  D(I--projection(C, A)*I, grey);
+  D(I--projection(A, B)*I, grey);
+  D(rightanglemark(I,projection(B, C)*I,C), grey);
+  D(rightanglemark(I,projection(C, A)*I,A), grey);
+  D(rightanglemark(I,projection(A, B)*I,B), grey);
 
-  MP("A", A, dir(45));
-  MP("B", B, dir(135));
-  MP("C", C, dir(45));
-  MP("I", I, dir(65)*2);
+  label("$A$", A, dir(45));
+  label("$B$", B, dir(135));
+  label("$C$", C, dir(45));
+  label("$I$", I, dir(65)*2);
   \end{asy}
   \caption{The incenter $I$ of $\triangle ABC$.  $AI$, $BI$ and $CI$ are angle bisectors.}
 \end{figure}
@@ -320,7 +319,7 @@ We can get the equation of $\omega$ just as we might in Cartesian coordinates.  
 \begin{figure}[t]
   \centering
   \begin{asy}
-size(6cm); real lsf=0.9001; real lisf=2011.0; defaultpen(fontsize(10pt));
+size(6cm); real lsf=0.9001; defaultpen(fontsize(10pt));
 
 /* Initialize Objects */
 pair A = (-5.0, 6.0);
@@ -330,7 +329,7 @@ path c = A--B;
 path a = B--C;
 path b = C--A;
 pair M = midpoint(a);
-pair D = IntersectionPoint(Line(A,bisectorpoint(B,A,C),lisf),a);
+pair D = extension(A,bisectorpoint(B,A,C),B,C);
 circle w = circumcircle(A,D,M);
 pair Q = secondIntersection(w,A,B);
 pair P = secondIntersection(w,A,C);

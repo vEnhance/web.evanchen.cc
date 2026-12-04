@@ -8,10 +8,10 @@ pair M = midpoint(A--H);
 pair O = circumcenter(A, B, C);
 pair P = extension(O, M, A, B-C+A);
 pair X = extension(P, N, A, H);
-pair T = foot(M, P, N);
-pair D = foot(A, B, C);
-pair E = foot(B, C, A);
-pair F = foot(C, A, B);
+pair T = projection(P, N)*M;
+pair D = projection(B, C)*A;
+pair E = projection(C, A)*B;
+pair F = projection(A, B)*C;
 pair L = -A;
 pair K = extension(H, N, A, P);
 
@@ -31,8 +31,8 @@ filldraw(circumcircle(D, E, F), opacity(0.05)+lightred, red);
 draw(O--P--N, heavycyan);
 
 filldraw(circumcircle(A, E, F), opacity(0.1)+lightgreen, heavygreen);
-pair Q = foot(H, A, N);
-pair G = -A+2*foot(A, M, P);
+pair Q = projection(A, N)*H;
+pair G = reflect(M, P)*A;
 draw(A--P--G, heavycyan);
 
 pair R = extension(E, F, B, C);

@@ -220,12 +220,12 @@ size(6cm);
 pair O_1 = dir(220);
 pair O_2 = dir(320);
 pair O = dir(110);
-pair T = foot(O, O_1, O_2);
+pair T = projection(O_1, O_2)*O;
 pair X = midpoint(O--T);
 pair Y = 2*T-X;
 
-filldraw(CP(O_1, X), opacity(0.1)+lightcyan, lightblue);
-filldraw(CP(O_2, X), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_1, abs(X-O_1)), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_2, abs(X-O_2)), opacity(0.1)+lightcyan, lightblue);
 
 draw(O--Y, red+dashed);
 
@@ -269,17 +269,17 @@ perpendicular to $\ol{OO_2}$, and intersect it with $\omega_2$.
 pair O_1 = dir(220);
 pair O_2 = dir(320);
 pair O = dir(110);
-pair T = foot(O, O_1, O_2);
+pair T = projection(O_1, O_2)*O;
 pair X = midpoint(O--T);
 pair Y = 2*T-X;
 
-filldraw(CP(O_1, X), opacity(0.1)+lightcyan, lightblue);
-filldraw(CP(O_2, X), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_1, abs(X-O_1)), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_2, abs(X-O_2)), opacity(0.1)+lightcyan, lightblue);
 
 draw(O--Y, red+dashed);
 
-pair K = foot(O_1, O, O_2);
-pair P = IP(O_1--K, CP(O_2, X));
+pair K = projection(O, O_2)*O_1;
+pair P = intersectionpoints((path) (O_1--K), (path) circle(O_2, abs(X-O_2)))[0];
 pair Q = 2*K-P;
 draw(O_1--Q, red);
 draw(O--O_2, heavycyan);
@@ -324,23 +324,23 @@ Repeat for $R$ and $S$ and we have a diagram!
 pair O_1 = dir(220);
 pair O_2 = dir(320);
 pair O = dir(110);
-pair T = foot(O, O_1, O_2);
+pair T = projection(O_1, O_2)*O;
 pair X = midpoint(O--T);
 pair Y = 2*T-X;
 
-filldraw(CP(O_1, X), opacity(0.1)+lightcyan, lightblue);
-filldraw(CP(O_2, X), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_1, abs(X-O_1)), opacity(0.1)+lightcyan, lightblue);
+filldraw(circle(O_2, abs(X-O_2)), opacity(0.1)+lightcyan, lightblue);
 
 draw(O--Y, red+dashed);
 
-pair K = foot(O_1, O, O_2);
-pair P = IP(O_1--K, CP(O_2, X));
+pair K = projection(O, O_2)*O_1;
+pair P = intersectionpoints((path) (O_1--K), (path) circle(O_2, abs(X-O_2)))[0];
 pair Q = 2*K-P;
 draw(O_1--Q, red);
 draw(O--O_2, heavycyan);
 
-pair L = foot(O_2, O, O_1);
-pair R = IP(O_2--L, CP(O_1, X));
+pair L = projection(O, O_1)*O_2;
+pair R = intersectionpoints((path) (O_2--L), (path) circle(O_1, abs(X-O_1)))[0];
 pair S = 2*L-R;
 draw(O_2--S, red);
 draw(O--O_1, heavycyan);
@@ -510,7 +510,7 @@ pair I = incenter(A, B, C);
 pair I_A = 2*D-I;
 
 pair E = dir(295);
-pair K = -E+2*foot(origin, E, I);
+pair K = -E+2*(projection(E, I)*origin);
 pair H = B*C/E;
 pair F = extension(B, C, A, H);
 pair G = extension(D, K, I, F);

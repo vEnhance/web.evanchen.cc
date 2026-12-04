@@ -8,12 +8,12 @@ pair O = origin;
 pair H = A+B+C;
 
 draw(A--B--C--cycle, blue);
-pair E = foot(B, A, C);
-pair F = foot(C, A, B);
+pair E = projection(A, C)*B;
+pair F = projection(A, B)*C;
 draw(B--E, lightblue);
 draw(C--F, lightblue);
 pair R = extension(E, F, B, C);
-pair Q = -A+2*foot(O, A, R);
+pair Q = -A+2*(projection(A, R)*O);
 
 filldraw(unitcircle, opacity(0.1)+lightcyan, blue);
 draw(A--R--E, heavygreen);

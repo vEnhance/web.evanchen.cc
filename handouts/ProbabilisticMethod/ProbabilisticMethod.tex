@@ -431,20 +431,20 @@ For this set $S$, we define a \emph{score} $X$ as follows:
 \begin{figure}[ht]
   \centering
   \begin{asy}
-    pair A  = Drawing("+\Delta", origin);
-    pair U = Drawing("+1", 1.2*dir(110), dir(110));
-    pair V = Drawing("+1", 1.4*dir(200));
-    pair X = Drawing("+2", dir(0));
-    pair B = Drawing("+\Delta", X+dir(15)*0.86);
-    pair Y = Drawing(X-0.7*dir(260));
-    pair Z = Drawing(Y + 0.8*dir(110));
-    pair M = Drawing("+1", B+0.4*dir(70), dir(70));
+    pair A = origin; dot("$+\Delta$", A, dir(270));
+    pair U = 1.2*dir(110); dot("$+1$", U, dir(110));
+    pair V = 1.4*dir(200); dot("$+1$", V, dir(270));
+    pair X = dir(0); dot("$+2$", X, dir(270));
+    pair B = X+dir(15)*0.86; dot("$+\Delta$", B, dir(270));
+    pair Y = X-0.7*dir(260); dot(Y);
+    pair Z = Y + 0.8*dir(110); dot(Z);
+    pair M = B+0.4*dir(70); dot("$+1$", M, dir(70));
     draw(U--A--V);
     draw(A--X--Y--Z);
     draw(X--B--M);
     real r = 0.05;
-    filldraw(CR(A,r), red, red);
-    filldraw(CR(B,r), red, red);
+    filldraw(circle(A, r), red, red);
+    filldraw(circle(B, r), red, red);
   \end{asy}
   \caption{Assigning scores. The elements of $S$ are the large red vertices.}
 \end{figure}
@@ -464,13 +464,13 @@ we then have $\left\lvert S \right\rvert \ge 0.04n \frac{\log \Delta}{\Delta}$.
   \centering
   \begin{asy}
     size(5cm);
-    pair v = Drawing("v", (-1.618,0), dir(-150));
-    for (real y=-2; y<=2; ++y) { draw(v--Drawing((0,y))); }
+    pair v = (-1.618,0); dot("$v$", v, dir(-150));
+    for (real y=-2; y<=2; ++y) { dot((0,y)); draw(v--(0,y)); }
     draw(yscale(2.718)*unitcircle);
-    MP("\text{Neighbors}", (1.5,2.5), dir(80));
+    label("$\text{Neighbors}$", (1.5,2.5), dir(80));
     draw( (0,1)--(2.1,-1.3) );
     draw( (0,-2)--(2.6,0.7) );
-    MP("\dots", (2,0), dir(0));
+    label("$\dots$", (2,0), dir(0));
   \end{asy}
   \caption{Ignoring things.}
 \end{figure}

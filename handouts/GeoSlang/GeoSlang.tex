@@ -145,7 +145,7 @@ The most popular one, ``Fact 5'', originated from the filename
     draw(unitcircle);
     pair L = dir(270);
     pair I_A = 2*L-I;
-    filldraw(CP(L, I), opacity(0.2)+lightcyan, blue);
+    filldraw(circle(L, abs(I-L)), opacity(0.2)+lightcyan, blue);
 
     draw(A--I_A, dotted);
 
@@ -193,9 +193,9 @@ This lemma also featured as USAJMO 2014 problem 6.
     pair B = dir(210);
     pair C = dir(330);
     pair I = incenter(A, B, C);
-    pair D = foot(I, B, C);
-    pair E = foot(I, C, A);
-    pair F = foot(I, A, B);
+    pair D = projection(B, C)*I;
+    pair E = projection(C, A)*I;
+    pair F = projection(A, B)*I;
     pair M = midpoint(B--C);
     pair N = midpoint(C--A);
     pair K = extension(M, N, E, F);
@@ -287,7 +287,7 @@ Here it is:
     filldraw(unitcircle, opacity(0.1)+cyan, blue);
     pair V = K+dir(90);
     pair P = extension(origin, T, K, V);
-    filldraw(CP(P, K), opacity(0.1)+yellow, deepgreen);
+    filldraw(circle(P, abs(K-P)), opacity(0.1)+yellow, deepgreen);
     draw(A--B, blue);
     draw(M--T, red);
     draw(B--M--A, grey);
@@ -354,8 +354,8 @@ provided by the MAA. Here Salmon is a surname, not a kind of fish.
     real r1 = abs(P-O_1);
     real r2 = abs(P-O_2);
     pair Se = (r1*O_2-r2*O_1)/(r1-r2);
-    path w1 = CP(O_1,P);
-    path w2 = CP(O_2,P);
+    path w1 = circle(O_1, abs(P-O_1));
+    path w2 = circle(O_2, abs(P-O_2));
     filldraw(w1, opacity(0.1)+yellow, deepgreen);
     filldraw(w2, opacity(0.1)+yellow, deepgreen);
     filldraw(A--O_1--O_2--cycle, opacity(0.1)+lightred, red);
@@ -650,11 +650,11 @@ and orthocenter $H$. Let $M$ be the midpoint of $\ol{BC}$.
     pair C = dir(330);
     pair M = midpoint(B--C);
     pair H = orthocenter(A, B, C);
-    pair G = foot(A, M, H);
-    pair H_A = foot(H, A, M);
-    pair D = foot(A, B, C);
-    pair E = foot(B, C, A);
-    pair F = foot(C, A, B);
+    pair G = projection(M, H)*A;
+    pair H_A = projection(A, M)*H;
+    pair D = projection(B, C)*A;
+    pair E = projection(C, A)*B;
+    pair F = projection(A, B)*C;
 
     filldraw(A--B--C--cycle, opacity(0.1)+lightred, red);
     filldraw(unitcircle, opacity(0.1)+yellow, red);
@@ -783,15 +783,15 @@ The name seems coined by \texttt{aops29} in a blog post \cite{SDP19}.
     filldraw(unitcircle, opacity(0.1)+palecyan, lightblue);
     draw(A--B--C--cycle, lightblue);
     pair I = incenter(A, B, C);
-    pair D = foot(I, B, C);
+    pair D = projection(B, C)*I;
     draw(incircle(A, B, C), lightblue);
     pair M = dir(270);
     pair K = extension(-A, I, M, D);
-    pair E = foot(I, A, C);
-    pair F = foot(I, A, B);
+    pair E = projection(A, C)*I;
+    pair F = projection(A, B)*I;
     draw(circumcircle(A, E, F), heavygreen);
     pair S = -A;
-    pair P = foot(D, E, F);
+    pair P = projection(E, F)*D;
     draw(S--K, lightblue);
     draw(K--M, heavygreen);
     draw(B--K--C, lightblue);
@@ -799,7 +799,7 @@ The name seems coined by \texttt{aops29} in a blog post \cite{SDP19}.
     draw(D--P, heavycyan);
 
     pair L = dir(90);
-    pair Y = foot(M, L, D);
+    pair Y = projection(L, D)*M;
     draw(A--Y, purple);
     draw(Y--L, purple);
 

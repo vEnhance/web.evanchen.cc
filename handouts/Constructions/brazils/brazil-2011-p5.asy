@@ -3,9 +3,9 @@ pair A = dir(110);
 pair B = dir(210);
 pair C = dir(330);
 pair H = orthocenter(A, B, C);
-pair D = foot(B, A, C);
-pair E = foot(C, A, B);
-pair F = foot(H, A, extension(D, E, B, C));
+pair D = projection(A, C)*B;
+pair E = projection(A, B)*C;
+pair F = projection(A, extension(D, E, B, C))*H;
 
 draw(A--B--C--cycle, orange);
 filldraw(circumcircle(A, B, C), opacity(0.1)+orange, orange);

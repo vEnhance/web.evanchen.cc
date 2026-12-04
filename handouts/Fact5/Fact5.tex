@@ -27,7 +27,7 @@ In this short note, we'll be considering the following useful lemma.
     draw(unitcircle);
     pair L = dir(270);
     pair I_A = 2*L-I;
-    draw(CP(L, I), blue);
+    draw(circle(L, abs(I-L)), blue);
 
     draw(A--I_A, dotted);
 

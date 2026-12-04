@@ -62,7 +62,7 @@ pair M_B = dir(55);
 pair M_C = dir(175);
 
 pair I = incenter(A, B, C);
-pair D = foot(I, B, C);
+pair D = projection(B, C)*I;
 pair E = B+C-D;
 pair B_1 = extension(I, I+dir(90)*dir(A-I), A, B);
 pair C_1 = extension(I, I+dir(90)*dir(A-I), A, C);
@@ -143,7 +143,7 @@ pair M_B = dir(55);
 pair M_C = dir(175);
 
 pair I = incenter(A, B, C);
-pair D = foot(I, B, C);
+pair D = projection(B, C)*I;
 pair E = B+C-D;
 
 pair B_1 = extension(I, I+dir(90)*dir(A-I), A, B);

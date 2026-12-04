@@ -138,10 +138,10 @@ Here's the very general definition.
     pair MM = -M;
     draw(L--LL);
     draw(M--MM);
-    MP("\ell", L, L);
-    MP("m", M, M);
+    label("$\ell$", L, L);
+    label("$m$", M, M);
     draw(arc((0,0),0.4*L,0.4*M), EndArrow);
-    MP("50^{\circ}", 0.6*dir(105), (0,0));
+    label("$50^{\circ}$", 0.6*dir(105), (0,0));
   \end{asy}
   \caption{The directed angle $\dang(\ell, m) = 50\dg$.}
   \label{fig:dir_angle_first}
@@ -351,10 +351,10 @@ $\triangle ABC$ is obtuse look quite different from each other.
     draw(circumcircle(C,H,M), blue);
     pair OB = circumcenter(B,H,M);
     pair OC = circumcenter(C,H,M);
-    pair P = 2*foot(OB,B,A)-B; dot("$P$", P, dir(160));
-    pair Q = 2*foot(OC,C,A)-C; dot("$Q$", Q, dir(90));
-    pair R = 2*foot(OC,P,H)-H; dot("$R$", R, dir(45));
-    pair S = 2*foot(OB,Q,H)-H; dot("$S$", S, dir(260));
+    pair P = -B+2*(projection(B, A)*OB); dot("$P$", P, dir(160));
+    pair Q = -C+2*(projection(C, A)*OC); dot("$Q$", Q, dir(90));
+    pair R = -H+2*(projection(H, P)*OC); dot("$R$", R, dir(45));
+    pair S = -H+2*(projection(H, Q)*OB); dot("$S$", S, dir(260));
     draw(P--R); draw(Q--S);
     draw(R--S, dotted);
 
@@ -374,10 +374,10 @@ $\triangle ABC$ is obtuse look quite different from each other.
     draw(circumcircle(C,H,M), blue);
     pair OB = circumcenter(B,H,M);
     pair OC = circumcenter(C,H,M);
-    pair P = 2*foot(OB,B,A)-B; dot("$P$", P, dir(-50));
-    pair Q = 2*foot(OC,C,A)-C; dot("$Q$", Q, dir(100));
-    pair R = 2*foot(OC,P,H)-H; dot("$R$", R, dir(-80));
-    pair S = 2*foot(OB,Q,H)-H; dot("$S$", S, dir(130));
+    pair P = -B+2*(projection(B, A)*OB); dot("$P$", P, dir(-50));
+    pair Q = -C+2*(projection(C, A)*OC); dot("$Q$", Q, dir(100));
+    pair R = -H+2*(projection(H, P)*OC); dot("$R$", R, dir(-80));
+    pair S = -H+2*(projection(H, Q)*OB); dot("$S$", S, dir(130));
     draw(P--R); draw(Q--S);
     draw(R--S, dotted);
 
@@ -439,22 +439,22 @@ See if you can follow along the logic.
 \begin{center}
   \begin{asy}
     unitsize(2.5cm);
-    pair A = Drawing("A", dir(50), dir(50));
-    pair B = Drawing("B", dir(209), dir(180));
-    pair C = Drawing("C", dir(331), dir(0));
-    Drawing(A--B--C--cycle);
+    pair A = dir(50); dot("$A$", A, dir(50));
+    pair B = dir(209); dot("$B$", B, dir(180));
+    pair C = dir(331); dot("$C$", C, dir(0));
+    draw(A--B--C--cycle);
     pair H = orthocenter(A,B,C);
-    pair Ka = foot(A,B,C);
-    pair Kc = foot(C,A,B);
-    Drawing("H", H, dir(45));
-    pair Ha = Drawing("H_A", 2*Ka-H, dir(-70));
-    pair Hc = Drawing("H_C", 2*Kc-H, dir(135));
-    pair K = Drawing("K", dir(-64), dir(-90));
-    pair M = Drawing("M", reflect(B,C) * K, dir(180));
-    pair L = Drawing("L", reflect(B,A) * K, dir(90));
-    pair E = Drawing("E'", 2*foot((0,0),M,Ha)-Ha, dir(70));
-    Drawing(A--Ha--B--Hc--C);
-    Drawing(L--Hc); Drawing(Hc--E, dotted);
+    pair Ka = projection(B, C)*A;
+    pair Kc = projection(A, B)*C;
+    dot("$H$", H, dir(45));
+    pair Ha = 2*Ka-H; dot("$H_A$", Ha, dir(-70));
+    pair Hc = 2*Kc-H; dot("$H_C$", Hc, dir(135));
+    pair K = dir(-64); dot("$K$", K, dir(-90));
+    pair M = reflect(B,C) * K; dot("$M$", M, dir(180));
+    pair L = reflect(B,A) * K; dot("$L$", L, dir(90));
+    pair E = -Ha+2*(projection(Ha, M)*(0,0)); dot("$E'$", E, dir(70));
+    draw(A--Ha--B--Hc--C);
+    draw(L--Hc); draw(Hc--E, dotted);
     draw(unitcircle);
     draw(Ha--E);
     draw(B--H--K);
@@ -463,22 +463,22 @@ See if you can follow along the logic.
   \end{asy}
   \begin{asy}
     unitsize(2.5cm);
-    pair A = Drawing("A", dir(100), dir(100));
-    pair B = Drawing("B", dir(209), dir(250));
-    pair C = Drawing("C", dir(331), dir(0));
-    Drawing(A--B--C--cycle);
+    pair A = dir(100); dot("$A$", A, dir(100));
+    pair B = dir(209); dot("$B$", B, dir(250));
+    pair C = dir(331); dot("$C$", C, dir(0));
+    draw(A--B--C--cycle);
     pair H = orthocenter(A,B,C);
-    pair Ka = foot(A,B,C);
-    pair Kc = foot(C,A,B);
-    Drawing("H", H, dir(45));
-    pair Ha = Drawing("H_A", 2*Ka-H, dir(-70));
-    pair Hc = Drawing("H_C", 2*Kc-H, dir(135));
-    pair K = Drawing("K", dir(-84), dir(-70));
-    pair M = Drawing("M", reflect(B,C) * K, dir(-10));
-    pair L = Drawing("L", reflect(B,A) * K, dir(240));
-    pair E = Drawing("E'", 2*foot((0,0),M,Ha)-Ha, dir(70));
-    Drawing(A--Ha--B--Hc--C);
-    Drawing(L--Hc); Drawing(Hc--E, dotted);
+    pair Ka = projection(B, C)*A;
+    pair Kc = projection(A, B)*C;
+    dot("$H$", H, dir(45));
+    pair Ha = 2*Ka-H; dot("$H_A$", Ha, dir(-70));
+    pair Hc = 2*Kc-H; dot("$H_C$", Hc, dir(135));
+    pair K = dir(-84); dot("$K$", K, dir(-70));
+    pair M = reflect(B,C) * K; dot("$M$", M, dir(-10));
+    pair L = reflect(B,A) * K; dot("$L$", L, dir(240));
+    pair E = -Ha+2*(projection(Ha, M)*(0,0)); dot("$E'$", E, dir(70));
+    draw(A--Ha--B--Hc--C);
+    draw(L--Hc); draw(Hc--E, dotted);
     draw(unitcircle);
     draw(Ha--E);
     draw(B--H--K);
@@ -521,12 +521,12 @@ See if you can solve them and then write a single proof which does not need to c
 \begin{center}
   \begin{asy}
     size(4cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
-    pair D = Drawing("D", foot(A,B,C), dir(-90));
-    pair E = Drawing("E", (A+C)/2, dir(40));
-    pair F = Drawing("F", 0.7*A+0.3*B, dir(160));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
+    pair D = projection(B, C)*A; dot("$D$", D, dir(-90));
+    pair E = (A+C)/2; dot("$E$", E, dir(40));
+    pair F = 0.7*A+0.3*B; dot("$F$", F, dir(160));
     draw(circumcircle(A,E,F), dotted);
     draw(circumcircle(B,F,D), dotted);
     draw(circumcircle(C,D,E), dotted);
@@ -534,13 +534,13 @@ See if you can solve them and then write a single proof which does not need to c
   \end{asy}
   \begin{asy}
     size(3.5cm);
-    pair Y = Drawing("Y", (0,0), dir(225));
-    pair A = Drawing("A", dir(130), dir(130));
-    pair B = Drawing("B", 1.3*dir(70), dir(110));
+    pair Y = (0,0); dot("$Y$", Y, dir(225));
+    pair A = dir(130); dot("$A$", A, dir(130));
+    pair B = 1.3*dir(70); dot("$B$", B, dir(110));
     pair r = 1.7*dir(-40);
-    pair C = Drawing("C", A*r, dir(A*r));
-    pair D = Drawing("D", B*r, dir(B*r));
-    pair X = Drawing("X", extension(A,B,C,D), dir(50));
+    pair C = A*r; dot("$C$", C, dir(A*r));
+    pair D = B*r; dot("$D$", D, dir(B*r));
+    pair X = extension(A,B,C,D); dot("$X$", X, dir(50));
     draw(A--X);
     draw(C--D);
     draw(circumcircle(A,X,Y));
@@ -550,18 +550,18 @@ See if you can solve them and then write a single proof which does not need to c
   \end{asy}
   \begin{asy}
     size(5cm);
-    pair A = Drawing("A", dir(130), dir(130));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
-    pair I = Drawing((pair)incenter(A,B,C));
-    pair D = Drawing("D", foot(I,B,C), dir(-90));
-    pair E = Drawing("E", foot(I,C,A), dir(70));
-    pair F = Drawing("F", foot(I,A,B), dir(160));
-    pair X = Drawing("X", extension(B,I,E,F), dir(70));
-    pair Y = Drawing("Y", extension(C,I,E,F), dir(70));
+    pair A = dir(130); dot("$A$", A, dir(130));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
+    pair I = (pair)incenter(A,B,C); dot(I);
+    pair D = projection(B, C)*I; dot("$D$", D, dir(-90));
+    pair E = projection(C, A)*I; dot("$E$", E, dir(70));
+    pair F = projection(A, B)*I; dot("$F$", F, dir(160));
+    pair X = extension(B,I,E,F); dot("$X$", X, dir(70));
+    pair Y = extension(C,I,E,F); dot("$Y$", Y, dir(70));
     draw(arc(midpoint(B--C), C, B), dotted);
     draw(A--B--C--cycle);
-    draw(CP(I,D));
+    draw(circle(I, abs(D-I)));
     draw(B--X);
     draw(C--Y);
     draw(F--X);

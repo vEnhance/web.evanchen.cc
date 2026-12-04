@@ -81,12 +81,12 @@
   \centering
   \begin{asy}
     size(4cm);
-    pair D = Drawing("D", (5,7), dir(45));
-    pair A = Drawing("A", (0,D.y), dir(135));
-    pair B = Drawing("B", origin, dir(225));
-    pair C = Drawing("C", (D.x,0), dir(-45));
-    pair E = Drawing("E", (3,6), dir(180));
-    pair F = Drawing("F", (3,1), dir(0));
+    pair D = (5,7); dot("$D$", D, dir(45));
+    pair A = (0,D.y); dot("$A$", A, dir(135));
+    pair B = origin; dot("$B$", B, dir(225));
+    pair C = (D.x,0); dot("$C$", C, dir(-45));
+    pair E = (3,6); dot("$E$", E, dir(180));
+    pair F = (3,1); dot("$F$", F, dir(0));
     draw(A--B--C--D--cycle);
     draw(B--E--F--D);
   \end{asy}
@@ -97,14 +97,14 @@
   \begin{minipage}{8cm}
   \begin{asy}
     size(7cm);
-    pair A = Drawing("A", origin, dir(110));
-    pair B = Drawing("B", (-0.8,-1.9), dir(-90));
-    pair C = Drawing("C", (1.8,-1.9), dir(-90));
-    pair P = Drawing("P", rotate(-90)*B, dir(160));
-    pair Q = Drawing("Q", P+B, dir(P+B));
-    pair X = Drawing("X", rotate(90)*C, dir(60));
-    pair Y = Drawing("Y", X+C, dir(X+C));
-    pair M = Drawing("M", bisect(B,C), dir(-90));
+    pair A = origin; dot("$A$", A, dir(110));
+    pair B = (-0.8,-1.9); dot("$B$", B, dir(-90));
+    pair C = (1.8,-1.9); dot("$C$", C, dir(-90));
+    pair P = rotate(-90)*B; dot("$P$", P, dir(160));
+    pair Q = P+B; dot("$Q$", Q, dir(P+B));
+    pair X = rotate(90)*C; dot("$X$", X, dir(60));
+    pair Y = X+C; dot("$Y$", Y, dir(X+C));
+    pair M = bisect(B,C); dot("$M$", M, dir(-90));
     draw(B--Q--P--A--X--Y--C--B--A--C);
     draw(P--X, dotted); draw(A--M, dotted);
   \end{asy}
@@ -132,13 +132,13 @@
   \begin{minipage}{8cm}
   \begin{asy}
     size(7.5cm);
-    pair C = Drawing("C", (3,0), dir(-45));
-    pair D = Drawing("D", (0,0));
-    pair M = Drawing("M", (1,-0.7));
-    pair F = Drawing("F", 2*M-C);
-    pair B = Drawing("B", conj(C/M) * (M-C)+C, dir(130));
-    pair E = Drawing("E", extension(D,F,B,C), dir(40));
-    pair A = Drawing("A", extension(D,C,B,F), dir(225));
+    pair C = (3,0); dot("$C$", C, dir(-45));
+    pair D = (0,0); dot("$D$", D, dir(270));
+    pair M = (1,-0.7); dot("$M$", M, dir(270));
+    pair F = 2*M-C; dot("$F$", F, dir(270));
+    pair B = conj(C/M) * (M-C)+C; dot("$B$", B, dir(130));
+    pair E = extension(D,F,B,C); dot("$E$", E, dir(40));
+    pair A = extension(D,C,B,F); dot("$A$", A, dir(225));
     draw(A--B--C--cycle);
     draw(circumcircle(B,D,E), dashed);
     draw(A--F, dotted);
@@ -153,13 +153,13 @@
   \begin{minipage}{6cm}
   \begin{asy}
     size(5.5cm);
-    pair M = Drawing("M", (0,0), dir(-90));
-    pair S = Drawing("S", (2,1.6), dir(45));
-    pair T = Drawing("T", -S, dir(225));
-    pair A = Drawing("A", (0,3.7), dir(90));
+    pair M = (0,0); dot("$M$", M, dir(-90));
+    pair S = (2,1.6); dot("$S$", S, dir(45));
+    pair T = -S; dot("$T$", T, dir(225));
+    pair A = (0,3.7); dot("$A$", A, dir(90));
     pair z = (1,0);
-    pair B = Drawing("B", extension(M,z,A,T), dir(180));
-    pair C = Drawing("C", extension(M,z,A,S), dir(0));
+    pair B = extension(M,z,A,T); dot("$B$", B, dir(180));
+    pair C = extension(M,z,A,S); dot("$C$", C, dir(0));
     draw(A--B--C--cycle);
     bisect(S,T);
     draw(A--M);
@@ -180,16 +180,16 @@
   \centering
   \begin{asy}
     size(7.5cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(-90));
-    pair C = Drawing("C", dir(330), dir(-90));
-    pair H = Drawing("H", orthocenter(A,B,C), dir(135));
-    pair O = Drawing("O", circumcenter(A,B,C), dir(-90));
-    pair M = Drawing("M", midpoint(A--B), dir(A+B));
-    pair N = Drawing("N", midpoint(A--C), dir(A+C));
-    pair X = Drawing("X", extension(O,N,B,C), dir(-90));
-    pair Y = Drawing("Y", extension(O,M,B,C), dir(-90));
-    pair P = Drawing("P", extension(M,X,N,Y), dir(180));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(-90));
+    pair C = dir(330); dot("$C$", C, dir(-90));
+    pair H = orthocenter(A,B,C); dot("$H$", H, dir(135));
+    pair O = circumcenter(A,B,C); dot("$O$", O, dir(-90));
+    pair M = midpoint(A--B); dot("$M$", M, dir(A+B));
+    pair N = midpoint(A--C); dot("$N$", N, dir(A+C));
+    pair X = extension(O,N,B,C); dot("$X$", X, dir(-90));
+    pair Y = extension(O,M,B,C); dot("$Y$", Y, dir(-90));
+    pair P = extension(M,X,N,Y); dot("$P$", P, dir(180));
     draw(A--B--C--cycle);
     draw(A--H);
     draw(P--O);
@@ -219,19 +219,19 @@ You may want to use this lemma: the reflection of $H$ over $\ol{BC}$ lies on the
     pair B = dir(200);
     pair C = dir(340);
     pair P = dir(50);
-    Drawing("A", A, A);
-    Drawing("B", B, B);
-    Drawing("C", C, C);
-    Drawing("P", P, P);
-    pair X = Drawing(foot(P,B,C));
-    pair Y = Drawing(foot(P,C,A));
-    pair Z = Drawing(foot(P,A,B));
+    dot("$A$", A, A);
+    dot("$B$", B, B);
+    dot("$C$", C, C);
+    dot("$P$", P, P);
+    pair X = projection(B, C)*P; dot(X);
+    pair Y = projection(C, A)*P; dot(Y);
+    pair Z = projection(A, B)*P; dot(Z);
     draw(P--X, dotted);
     draw(P--Y, dotted);
     draw(P--Z, dotted);
     draw(A--B--C--cycle);
-    pair H = Drawing("H", orthocenter(A,B,C), dir(225));
-    draw(Line(X,Z,0.3,0.2), black, Arrows);
+    pair H = orthocenter(A,B,C); dot("$H$", H, dir(225));
+    draw(interp(X,Z,-0.3)--interp(X,Z,1.2), black, Arrows);
     draw(P--H);
     draw(A--Z, dashed);
     draw(unitcircle, dashed);
@@ -248,22 +248,22 @@ You may want to use this lemma: the reflection of $H$ over $\ol{BC}$ lies on the
   \centering
   \begin{asy}
     size(6cm);
-    pair D = Drawing("D", (0,0), dir(180));
-    pair B = Drawing("B", (1,0), dir(0));
-    pair C = Drawing("C", (0.6,-0.2), dir(-90));
-    pair E = Drawing("E", rotate(60) * C, dir(90));
-    pair A = Drawing("A", rotate(-120,B)*C, dir(90));
+    pair D = (0,0); dot("$D$", D, dir(180));
+    pair B = (1,0); dot("$B$", B, dir(0));
+    pair C = (0.6,-0.2); dot("$C$", C, dir(-90));
+    pair E = rotate(60) * C; dot("$E$", E, dir(90));
+    pair A = rotate(-120,B)*C; dot("$A$", A, dir(90));
     draw(A--B--C--D--E--cycle);
     draw(B--D);
-    MP("2", foot(C,B,D), dir(90));
+    label("$2$", projection(B, D)*C, dir(90));
     add(pathticks(C--D, 1, 0.5, 1, 1.5));
     add(pathticks(E--D, 1, 0.5, 1, 1.5));
     add(pathticks(A--B, 2, 0.5, 1, 1.5));
     add(pathticks(C--B, 2, 0.5, 1, 1.5));
     markscalefactor *= 0.4;
-    MP("60^{\circ}", D, dir(19)*5);
+    label("$60^{\circ}$", D, dir(19)*5);
     draw(anglemark(C,D,E));
-    MP("120^{\circ}", B, dir(130)*4);
+    label("$120^{\circ}$", B, dir(130)*4);
     draw(anglemark(A,B,C));
   \end{asy}
   \caption{If $\angle ABC = 2\angle CDE = 120\dg$ and $BD=2$, find the area of $ABCDE$.}

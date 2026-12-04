@@ -58,16 +58,16 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair P = extension(A, I, D, E);
 draw(A--P, blue);
 
 pair D1 = 2*M-D;
-pair Q = foot(D, A, D1);
+pair Q = projection(A, D1)*D;
 draw(E--Q--P, blue);
 draw(P--M, blue);
 markrightangle(E,Q,P,heavygreen);
@@ -113,8 +113,8 @@ pair C = dir(320);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 
@@ -127,7 +127,7 @@ draw(B--I--C, orange);
 draw(E--T--B);
 
 draw(circumcircle(midpoint(B--C), midpoint(B--I), midpoint(C--I)), blue);
-draw(CP(midpoint(S--T), S), blue);
+draw(circle(midpoint(S--T), abs(S-midpoint(S--T))), blue);
 draw(S--T, blue);
 dot(midpoint(B--C));
 dot(midpoint(B--I));
@@ -263,13 +263,13 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair T = 2*M-D;
-draw(CP(M, D), heavygreen);
+draw(circle(M, abs(D-M)), heavygreen);
 
 dot("$A$", A, dir(A));
 dot("$B$", B, dir(B));
@@ -321,15 +321,15 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair T = 2*M-D;
-pair Q = foot(D, A, T);
+pair Q = projection(A, T)*D;
 
-draw(CP(M, Q), heavygreen);
+draw(circle(M, abs(Q-M)), heavygreen);
 
 pair S = extension(D, I, A, T);
 draw(A--T, orange+dashed);
@@ -395,20 +395,20 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair P = extension(A, I, D, E);
 draw(A--P, blue);
 
 pair D1 = 2*M-D;
-pair Q = foot(D, A, D1);
+pair Q = projection(A, D1)*D;
 
 draw(D--E, heavycyan+dashed);
 
-draw(CP(M, P), heavygreen);
+draw(circle(M, abs(P-M)), heavygreen);
 
 pair T = extension(A, Q, B, C);
 pair S = extension(D, I, A, T);
@@ -472,23 +472,23 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair P = extension(A, I, D, E);
 draw(A--P, blue);
 
 pair D1 = 2*M-D;
-pair Q = foot(D, A, D1);
+pair Q = projection(A, D1)*D;
 draw(E--Q--P, blue);
 draw(P--M--Q, heavygreen);
 markrightangle(E,Q,P,heavygreen);
 
 draw(D--E, heavycyan+dashed);
 
-draw(CP(M, P), heavygreen);
+draw(circle(M, abs(P-M)), heavygreen);
 
 pair T = extension(A, Q, B, C);
 pair S = extension(D, I, A, T);
@@ -560,16 +560,16 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair P = extension(A, I, D, E);
 draw(A--P, blue);
 
 pair D1 = 2*M-D;
-pair Q = foot(D, A, D1);
+pair Q = projection(A, D1)*D;
 draw(E--Q--P, blue);
 draw(P--M--Q, heavygreen);
 markrightangle(E,Q,P,heavygreen);
@@ -578,7 +578,7 @@ pair N = midpoint(A--B);
 draw(N--P, heavygreen+dashed);
 draw(D--E, heavycyan+dashed);
 
-draw(CP(M, P), heavygreen);
+draw(circle(M, abs(P-M)), heavygreen);
 
 pair T = extension(A, Q, B, C);
 pair S = extension(D, I, A, T);
@@ -659,16 +659,16 @@ pair C = dir(330);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 draw(incircle(A, B, C), blue);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 
 pair M = midpoint(B--C);
 pair P = extension(A, I, D, E);
 draw(A--P, blue);
 
 pair D1 = 2*M-D;
-pair Q = foot(D, A, D1);
+pair Q = projection(A, D1)*D;
 draw(E--Q--P, blue);
 draw(P--M, blue);
 markrightangle(E,Q,P,heavygreen);
@@ -727,9 +727,9 @@ pair A = dir(150);
 pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -805,9 +805,9 @@ pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
 pair M = midpoint(B--C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -881,9 +881,9 @@ pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
 pair M = midpoint(B--C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -963,9 +963,9 @@ pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
 pair M = midpoint(B--C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -1052,9 +1052,9 @@ pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
 pair M = midpoint(B--C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -1158,9 +1158,9 @@ pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
 pair M = midpoint(B--C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 pair X = extension(C, I, E, F);
@@ -1267,8 +1267,8 @@ pair C = dir(320);
 draw(A--B--C--cycle, red);
 pair I = incenter(A, B, C);
 
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 draw(incircle(A, B, C), dotted+red);
 pair T = extension(E, F, B, C);
 
@@ -1281,7 +1281,7 @@ draw(B--I--C, orange);
 draw(E--T--B);
 
 draw(circumcircle(midpoint(B--C), midpoint(B--I), midpoint(C--I)), blue);
-draw(CP(midpoint(S--T), S), blue);
+draw(circle(midpoint(S--T), abs(S-midpoint(S--T))), blue);
 draw(S--T, blue);
 dot(midpoint(B--C));
 dot(midpoint(B--I));

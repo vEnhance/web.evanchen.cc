@@ -8,7 +8,7 @@ path blob = (-8,3)..(-10,1)..(-9.4,0)..(-8.2,-3)..(-8,-4)
 	..(4,3.3)..(0,3.1)..(-6,2.9)..cycle;
 void open_ball(pair O, real r, pen p) {
 	dot(O, p);
-	filldraw(CR(O, r), p+opacity(0.1), p+dashed);
+	filldraw(circle(O, r), p+opacity(0.1), p+dashed);
 }
 
 filldraw(blob, cyan+opacity(0.2), blue+0.7);

@@ -106,7 +106,8 @@
     draw(z--(0,0)--iz,Arrows(SimpleHead,9));
     markrightangle(z, (0,0), iz);
     // draw(rightanglemark(z,(0,0),iz));
-    picture pic = CC();
+    picture pic = currentpicture.copy();
+    erase();
     cplane();
     pair z = (-1,-2);
     pair w = (-2,-4);
@@ -150,7 +151,7 @@
     pair c = (-1,1); dot("$c$", c, dir(90));
     pair d = (-4,2.5); dot("$d$", d, dir(90));
     draw(a--b); draw(c--d);
-    add(shift(-11)*CC());
+    currentpicture = shift(-11)*currentpicture;
     cplane();
     pair x = b-a; dot("$b-a$", x, dir(90));
     pair y = d-c; dot("$d-c$", y, dir(90));
@@ -195,7 +196,7 @@
     pair a = (1,1); dot("$a$", a, dir(-90));
     pair b = (4,3); dot("$b$", b, dir(10));
     pair z = (2,3); dot("$z$", z, dir(90));
-    pair w = 2*foot(z,a,b)-z; dot("$w$", w, dir(-45));
+    pair w = reflect(a, b)*z; dot("$w$", w, dir(-45));
     draw(a--b);
     draw(z--w, dotted);
   \end{asy}
@@ -208,7 +209,7 @@
     pair a = (0,0);
     pair b = (3,2); dot("$b-a$", b, dir(10));
     pair z = (1,2); dot("$z-a$", z, dir(90));
-    pair w = 2*foot(z,a,b)-z; dot("$w-a$", w, dir(45));
+    pair w = reflect(a, b)*z; dot("$w-a$", w, dir(45));
     draw(a--b);
     draw(z--w, dotted);
   \end{asy}
@@ -221,7 +222,7 @@
     pair x = (3,2);
     pair b = (3,2)/x; dot("$1$", b, dir(-90));
     pair z = (1,2)/x; dot("$\frac{z-a}{b-a}$", z, dir(70));
-    pair w = 2*foot(z,a,b)-z; dot("$\frac{w-a}{b-a}$", w, dir(-70));
+    pair w = reflect(a, b)*z; dot("$\frac{w-a}{b-a}$", w, dir(-70));
     draw(a--b);
     draw(z--w, dotted);
     draw((0,0)--(1,0), black+1);
@@ -386,9 +387,9 @@
   \begin{asy}
     pair A = dir(110), B = dir(210), C = dir(330);
     pair I = incenter(A,B,C);
-    pair E = foot(I,C,A);
-    pair F = foot(I,A,B);
-    pair D = foot(I,B,C);
+    pair E = projection(C, A)*I;
+    pair F = projection(A, B)*I;
+    pair D = projection(B, C)*I;
     pair G = 2*I-E;
     pair H = 2*I-F;
     pair Q = extension(B,C,G,H);
@@ -448,7 +449,7 @@
     pair X1 = P + 1.5 * dir(10);
     pair X2 = P - 1.5 * dir(10);
     draw(X1--X2, dashed, Arrows);
-    pair T = 2*foot(A,X1,X2)-A;
+    pair T = reflect(X1, X2)*A;
     pair A1 = extension(P,T,B,C);
     dot("$A'$", A1, dir(-40));
     draw(A--P--A1);
@@ -516,16 +517,16 @@
     pair B1 = 2*I-B, C1 = 2*I-C;
     pair X = extension(B1,C1,O,I);
     dot("$X$", X, dir(20));
-    pair Y = 2*foot(circumcenter(A,X,O),X,2*I-foot(I,B,C))-X;
+    pair Y = -X+2*(projection(X, 2*I-projection(B, C)*I)*circumcenter(A,X,O));
     dot("$Y$", Y, dir(190));
     draw(circumcircle(A,X,Y));
     draw(X--Y--I--cycle);
-    pair P = IP(Line(I,Y),unitcircle);
-    pair Q = 2*foot(O,I,P)-P;
+    pair P = intersectionpoints(line(I,Y), circle((point)origin,1))[1];
+    pair Q = -P+2*(projection(P, I)*O);
     dot("$P$", P, dir(P-Q));
     dot("$Q$", Q, dir(Q-P));
     draw(P--Y,dashed); draw(I--Q,dashed);
-    dot("$Y'$", IP(I--Q,B--C), dir(-110));
+    dot("$Y'$", intersectionpoints((path) (I--Q), (path) (B--C))[0], dir(-110));
     pair X1 = extension(I,O,B,C);
     dot("$X'$", X1, dir(-75));
     draw(X1--I, dashed);

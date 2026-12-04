@@ -159,9 +159,9 @@ pair A = dir(110);
 pair B = dir(200);
 pair D = dir(-20);
 pair C = -A;
-pair H = foot(A, B, D);
-pair Cs = -C+2*foot(origin, H, C);
-pair As = -A+2*foot(origin, A, H);
+pair H = projection(B, D)*A;
+pair Cs = -C+2*(projection(C, H)*origin);
+pair As = -A+2*(projection(A, H)*origin);
 
 filldraw(unitcircle, opacity(0.1)+lightcyan, lightblue);
 draw(A--B--C--D--cycle, lightblue);
@@ -169,8 +169,8 @@ draw(A--B--C--D--cycle, lightblue);
 pair M = midpoint(B--As);
 pair N = midpoint(D--As);
 
-pair U = IP(Cs--N, circumcircle(D, H, As));
-pair V = IP(Cs--M, circumcircle(B, H, As));
+pair U = intersectionpoints((path) (Cs--N), (path) circumcircle(D, H, As))[0];
+pair V = intersectionpoints((path) (Cs--M), (path) circumcircle(B, H, As))[0];
 pair Ss = D+As-U;
 pair Ts = B+As-V;
 pair T = extension(Ts, H, A, D);

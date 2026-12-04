@@ -292,11 +292,11 @@ pair C = dir(330);
 pair I = incenter(A, B, C);
 pair M = dir(270);
 pair J = 2*M-I;
-pair D = foot(J, B, C);
-pair E = foot(A, B, C);
+pair D = projection(B, C)*J;
+pair E = projection(B, C)*A;
 
-pair F = IP(CP(J, D), unitcircle);
-pair G = OP(CP(J, D), unitcircle);
+pair F = intersectionpoints((path) circle(J, abs(D-J)), (path) unitcircle)[0];
+pair G = intersectionpoints((path) circle(J, abs(D-J)), (path) unitcircle)[1];
 
 filldraw(unitcircle, opacity(0.1)+lightblue, lightblue);
 draw(arc(J,abs(D-J),-30,210), lightblue);
@@ -314,9 +314,9 @@ pair H = extension(G, F, B, C);
 draw(C--H--G, lightblue);
 
 filldraw(circumcircle(B, I, C), opacity(0.1)+lightred, lightred);
-pair Y = IP(circumcircle(B, I, C), circumcircle(D, F, G));
-pair Z = OP(circumcircle(B, I, C), circumcircle(D, F, G));
-pair T = -D+2*foot(J, D, I);
+pair Y = intersectionpoints((path) circumcircle(B, I, C), (path) circumcircle(D, F, G))[0];
+pair Z = intersectionpoints((path) circumcircle(B, I, C), (path) circumcircle(D, F, G))[1];
+pair T = -D+2*(projection(D, I)*J);
 draw(T--H, blue);
 draw(Z--H, blue);
 draw(L--T, blue);

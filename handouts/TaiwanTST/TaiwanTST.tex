@@ -500,11 +500,11 @@ figures to the other by making one cut to obtain two pieces, and rearranging the
     filldraw(scale(3)*unitsquare, p, b);
     filldraw(shift(1,1)*unitsquare, white, b);
     label("$A$", (1.5,0), dir(-90));
-    add(shift((-5,0))*CC());
+    currentpicture = shift((-5,0))*currentpicture;
     filldraw(scale(3)*unitsquare, p, b);
     filldraw(shift(1.5,1.5-0.707)*rotate(45)*unitsquare, white, b);
     label("$B$", (1.5,0), dir(-90));
-    add(shift((-5,0))*CC());
+    currentpicture = shift((-5,0))*currentpicture;
     filldraw((0,0)--(3,0)--(3,2)--(2,2)--(2,3)--(0,3)--cycle, p, b);
     label("$C$", (1.5,0), dir(-90));
   \end{asy}

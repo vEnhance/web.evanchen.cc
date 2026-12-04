@@ -4,8 +4,6 @@ import geometry;
 nowarn("circlenodesnumberfactor");
 circlenodesnumberfactor = 1;
 
-pair foot(pair P, pair A, pair B) { return foot(triangle(A, B, P).VC); }
-path CP(pair P, pair A) { return circle(P, abs(A-P)); }
 
 size(255);  // 255pt = 340px
 defaultpen(fontsize(9pt)+linewidth(0.65));
@@ -14,8 +12,8 @@ pair A = dir(150);
 pair B = dir(220);
 pair C = dir(320);
 pair I = incenter(A, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
 pair T = extension(E, F, B, C);
 pair O = circumcenter(A, E, F);
 pair S = extension(F, F+(O-F)*dir(-90), E, E+(O-E)*dir(90));
@@ -30,7 +28,7 @@ draw(E--S--F, dashed+mediumgreen);
 draw(B--I--C, orange);
 draw(E--T--B);
 filldraw(circumcircle(M, MB, MC), opacity(0.1)+lightblue, blue);
-filldraw(CP(midpoint(S--T), S), opacity(0.1)+lightblue, blue);
+filldraw(circle(midpoint(S--T), abs(S-midpoint(S--T))), opacity(0.1)+lightblue, blue);
 draw(S--T, dashed+blue);
 
 dot(M);

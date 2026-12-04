@@ -387,26 +387,26 @@ Moreover, $\angle CAQ = \half \angle BAC$.
   \centering
   \begin{asy}
     size(7cm);
-    pair A = Drawing("A", dir(110), dir(110));
-    pair B = Drawing("B", dir(210), dir(210));
-    pair C = Drawing("C", dir(330), dir(330));
+    pair A = dir(110); dot("$A$", A, dir(110));
+    pair B = dir(210); dot("$B$", B, dir(210));
+    pair C = dir(330); dot("$C$", C, dir(330));
     draw(A--B--C--cycle);
     draw(unitcircle);
     pair Q = dir(30); // 330 - 1/2 * (330-210)
-    Drawing("Q", Q, Q);
+    dot("$Q$", Q, Q);
     pair P = A+C-A*C*conj(Q);
-    P = Drawing("P", P, dir(Q-P));
-    pair X = Drawing("X", circumcenter(A,P,B), dir(225));
-    pair Y = Drawing("Y", orthocenter(A,P,C), dir(225));
-    pair X1 = Drawing("X'", A+C-A*C*conj(X), dir(45));
-    pair Y1 = Drawing("Y'", A+C-A*C*conj(Y), dir(45));
-    Drawing("H", A+B+C, dir(170));
+    dot("$P$", P, dir(Q-P));
+    pair X = circumcenter(A,P,B); dot("$X$", X, dir(225));
+    pair Y = orthocenter(A,P,C); dot("$Y$", Y, dir(225));
+    pair X1 = A+C-A*C*conj(X); dot("$X'$", X1, dir(45));
+    pair Y1 = A+C-A*C*conj(Y); dot("$Y'$", Y1, dir(45));
+    dot("$H$", A+B+C, dir(170));
     draw(circumcircle(A,P,C));
-    pair B1 = Drawing("B'", A+C-A*C*conj(B), dir(45));
+    pair B1 = A+C-A*C*conj(B); dot("$B'$", B1, dir(45));
     draw(A--Q--C--cycle);
     draw(X--Y);
     draw(X1--Y1);
-    Drawing("O", origin, dir(45));
+    dot("$O$", origin, dir(45));
   \end{asy}
   \caption{Problem 5 diagram.}
 \end{figure}

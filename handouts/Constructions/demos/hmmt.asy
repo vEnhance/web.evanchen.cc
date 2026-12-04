@@ -5,9 +5,6 @@ settings.tex="latex";
 settings.outformat="pdf";
 
 import geometry;
-pair foot(pair P, pair A, pair B) {
-  return foot(triangle(A,B,P).VC);
-}
 
 size(12cm);
 
@@ -16,10 +13,10 @@ pair B = dir(210);
 pair C = dir(330);
 draw(A--B--C--cycle, red+1.3);
 pair I = incenter(A, B, C);
-pair D = foot(I, B, C);
-pair E = foot(I, C, A);
-pair F = foot(I, A, B);
-pair P = foot(D, E, F);
+pair D = projection(B, C)*I;
+pair E = projection(C, A)*I;
+pair F = projection(A, B)*I;
+pair P = projection(E, F)*D;
 pair Y = extension(B, P, A, C);
 pair Z = extension(C, P, A, B);
 
@@ -33,10 +30,10 @@ draw(B--Y, brown);
 draw(C--Z, brown);
 draw(D--E--F--cycle, red);
 draw(D--P, red);
-pair X = foot(A, P, I);
+pair X = projection(P, I)*A;
 
 draw(I--X, orange);
-pair K = foot(A, B, C);
+pair K = projection(B, C)*A;
 draw(A--K, red);
 pair Q = extension(P, I, A, K);
 
