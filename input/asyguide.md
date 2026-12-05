@@ -7,6 +7,10 @@ indent: 1
 This was originally [LaTeX FAQ L-8](faq-latex.html#L-8),
 but it became so long that I decided it deserved its own page.
 
+Asymptote also has an [official tutorial][tutorial].
+
+[tutorial]: https://asymptote.sourceforge.io/asymptote_tutorial.pdf
+
 # {{ hl("screencast", "Video screencast") }}
 
 <iframe width="448" height="252" src="https://www.youtube-nocookie.com/embed/fhe7atsYLuw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
@@ -49,31 +53,35 @@ as described in [LaTeX FAQ](faq-latex.html).
 (Overleaf is _not_ sufficient for this tutorial;
 see [FAQ L-2](faq-latex.html#L-2a) for why.)
 
-You can verify you have LaTeX installed by typing
+You can verify you have LaTeX installed by typing `pdflatex --version`:
 
-`pdflatex --version`
-
-into a command line; this should give an output like
-
-```text
-pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Arch Linux)
-kpathsea version 6.3.5
-Copyright 2023 Han The Thanh (pdfTeX) et al.
-(and so on...)
+```shellconsole
+$ pdflatex --version
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux)
+kpathsea version 6.4.2
+Copyright 2026 Han The Thanh (pdfTeX) et al.
+There is NO warranty. …
 ```
 
 You should also have Asymptote installed.
 Check the [installation instructions on the Asymptote website][asy-install].
-If that's working, you should be able to type
+If that's working, you should be able to type `asy --version`:
 
-`asy --version`
+```shellconsole
+$ asy --version
+Asymptote version 3.16 [(C) 2004-2026 Andy Hammerlindl, John C. Bowman, Tom Prince]
 
-into a command line and obtain a version number.
-(If you're using Windows with MikTeX, this might pull a really
-old version of `asy` that's bundled into MikTeX,
+ENABLED OPTIONS:
+V3D       3D vector graphics output
+WebGL     3D HTML rendering
+…
+```
+
+If you're using Windows with MikTeX, this might pull an
+ancient version of `asy` that's bundled into MikTeX,
 which has been [known to cause issues][miktex-asy-bug].
 You may have to instead type the long string
-`"C:/Program Files/Asymptote/asy.exe"` instead of `asy` in what follows.)
+`"C:/Program Files/Asymptote/asy.exe"` instead of `asy` in what follows.
 
 [asy-install]: https://asymptote.sourceforge.io/doc/Installation.html
 [miktex-asy-bug]: https://tex.stackexchange.com/q/666218/76888
@@ -164,46 +172,43 @@ for further instructions on how to do this.
 
 If you're using Asymptote to typeset diagrams,
 chances are you'd appreciate having commands like `circumcircle`.
-
-Back in 2007, the Art of Problem-Solving community had this issue,
-and they actually wrote their own packages called
-`olympiad.asy` and `cse5.asy` with definitions for these commands.
-However, this is probably _not_ the solution you want to use[^links],
-because it means you have to rely on some nonstandard packages written by
-some math olympiad enthusiasts that you'd have to copy back and forth between
-every computer you use.
-Take it from me: that's a major headache.
-
-[^links]:
-    If you really want, though, you can download a copy of these two packages
-    from [my dotfiles](https://github.com/vEnhance/dotfiles/tree/main/asy).
-    I have these because a bunch of legacy code sometimes uses them.
-
-Instead, Asymptote has a
-[builtin `geometry` module](https://asymptote.sourceforge.io/doc/geometry.html),
-that does almost everything you would want in practice.
+To do this, you should use the
+[builtin `geometry` module](https://asymptote.sourceforge.io/doc/geometry.html);
+this does almost everything you would want in practice.
 Here is [the geometry manual in English](/static/docs/geometry_en.pdf)
 (for some reason this is so hard to find I just uploaded a copy on my own server).
+
 You could probably also just copy Evan's code as a template
 and that might be easier than reading the fairly long manual.
 Read on to the next section to see how to do this.
+
+(A note for math contest students: you should NOT use `olympiad.asy` or `cse5.asy`.
+These were written in 2007 by the Art of Problem Solving community,
+but they are both unmaintained and nonstandard.
+This is a major portability headache, and as of 2026,
+`tsqx` and `evan.sty` no longer support them.)
 
 ## {{ hl("asydef", "Using asydef for geometry and other purposes") }}
 
 In practice, there are some setup commands I want to have automatically done for
 every Asymptote picture that I draw.
-For example, I like to `import geometry;` and then define a
-few extra commands that I often use, like `foot`.
-I also like to make sure `amsmath` and `amssymb` are active,
-and set a reasonable default size for the picture, etc.
 
 If you happen to be using my LaTeX template `evan.sty`,
 as described in [LaTeX FAQ L-3](faq-latex.html#L-3) and
-[LaTeX FAQ L-4](faq-latex.html#L-4),
-then in fact all of my Asymptote shortcuts are already done for you.
-Just `\usepackage{evan}` and you should be good to go.
+[LaTeX FAQ L-4](faq-latex.html#L-4), then it ships the following preamble,
+which imports `geometry` and the `ams` packages and sets some defaults:
 
-Otherwise, the way to do this is to stick an `asydef` environment
+```cpp
+import geometry;
+defaultpen(fontsize(10pt));
+size(8cm); // set a reasonable default
+usepackage("amsmath");
+usepackage("amssymb");
+settings.tex="pdflatex";
+settings.outformat="pdf";
+```
+
+If you want your own preamble, the way to do this is to stick an `asydef` environment
 right after `\usepackage{asymptote}` but before `\begin{document}`,
 containing whatever extra definitions you want to use everywhere.
 You can copy the one from
