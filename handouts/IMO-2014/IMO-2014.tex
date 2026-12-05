@@ -169,8 +169,8 @@ draw(A--B--C--D--cycle, lightblue);
 pair M = midpoint(B--As);
 pair N = midpoint(D--As);
 
-pair U = intersectionpoints((path) (Cs--N), (path) circumcircle(D, H, As))[0];
-pair V = intersectionpoints((path) (Cs--M), (path) circumcircle(B, H, As))[0];
+pair U = plain.intersectionpoints(Cs--N, circumcircle(D, H, As))[0];
+pair V = plain.intersectionpoints(Cs--M, circumcircle(B, H, As))[0];
 pair Ss = D+As-U;
 pair Ts = B+As-V;
 pair T = extension(Ts, H, A, D);

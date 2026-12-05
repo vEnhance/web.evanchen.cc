@@ -279,7 +279,7 @@ filldraw(circle(O_2, abs(X-O_2)), opacity(0.1)+lightcyan, lightblue);
 draw(O--Y, red+dashed);
 
 pair K = projection(O, O_2)*O_1;
-pair P = intersectionpoints((path) (O_1--K), (path) circle(O_2, abs(X-O_2)))[0];
+pair P = plain.intersectionpoints(O_1--K, circle(O_2, abs(X-O_2)))[0];
 pair Q = 2*K-P;
 draw(O_1--Q, red);
 draw(O--O_2, heavycyan);
@@ -334,13 +334,13 @@ filldraw(circle(O_2, abs(X-O_2)), opacity(0.1)+lightcyan, lightblue);
 draw(O--Y, red+dashed);
 
 pair K = projection(O, O_2)*O_1;
-pair P = intersectionpoints((path) (O_1--K), (path) circle(O_2, abs(X-O_2)))[0];
+pair P = plain.intersectionpoints(O_1--K, circle(O_2, abs(X-O_2)))[0];
 pair Q = 2*K-P;
 draw(O_1--Q, red);
 draw(O--O_2, heavycyan);
 
 pair L = projection(O, O_1)*O_2;
-pair R = intersectionpoints((path) (O_2--L), (path) circle(O_1, abs(X-O_1)))[0];
+pair R = plain.intersectionpoints(O_2--L, circle(O_1, abs(X-O_1)))[0];
 pair S = 2*L-R;
 draw(O_2--S, red);
 draw(O--O_1, heavycyan);

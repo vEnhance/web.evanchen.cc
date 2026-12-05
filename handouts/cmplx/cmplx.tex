@@ -534,7 +534,7 @@
     dot("$P$", P, dir(P-Q));
     dot("$Q$", Q, dir(Q-P));
     draw(P--Y,dashed); draw(I--Q,dashed);
-    dot("$Y'$", intersectionpoints((path) (I--Q), (path) (B--C))[0], dir(-110));
+    dot("$Y'$", extension(I,Q,B,C), dir(-110));
     pair X1 = extension(I,O,B,C);
     dot("$X'$", X1, dir(-75));
     draw(X1--I, dashed);
