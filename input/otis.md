@@ -99,7 +99,7 @@ for their own use.
 A list of instructors who have done this at least once before
 (parentheses indicated years as a _student_ in the program):
 
-Abdullahil Kafi (VII-VIII);
+[Abdullahil Kafi][abdullahil] (VII-VIII);
 [Adhitya Mangudy][adhitya];
 [Archit Manas][archit] (VII-VIII);
 Galin Totev;
@@ -132,6 +132,7 @@ Atul Nadig (VII);
 
 [![Calvin and Hobbes comic from Sept 21, 1992.](/static/images/43616c76696e486f62626573.gif)](https://www.gocomics.com/calvinandhobbes/1992/09/21)
 
+[abdullahil]: https://tafiak.com/
 [adhitya]: https://www.imo-official.org/participant_r.aspx?id=31724
 [anant]: https://www.imo-official.org/participant_r.aspx?id=25764
 [ankan]: https://www.imo-official.org/participant_r.aspx?id=26643
