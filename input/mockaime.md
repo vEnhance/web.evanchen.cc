@@ -36,11 +36,12 @@ Thanks to [missfit.ann](https://www.instagram.com/missfit.ann/) for contributing
 
 ## {{ hl("current", "Current edition") }}
 
-- The [2026 problems](/exams/OTIS-Mock-AIME-2026.pdf) are now posted.
-  The deadline was Tuesday, January 20, 2026 at 11:59pm Pacific time
+- The [2027 problems](/exams/OTIS-Mock-AIME-2027.pdf) is now posted.
+  The deadline was Tuesday, January 19, 2026 at 11:59pm Pacific time.
+  (The submission link is inside the problems packet.)
 
-- The [2026 solutions and results](/exams/sols-OTIS-Mock-AIME-2026.pdf) are now posted.
-  In addition, [all fifteen problems were posted on AOPS](https://aops.com/community/c4686568).
+  The format is still one three-hours exam with 15 problems.
+  (No test centers needed.)
 
 - Anyone will be able to download the exam and attempt the problems,
   and submit their answers for scoring.
