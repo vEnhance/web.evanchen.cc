@@ -44,9 +44,9 @@ The main limiting factor is instead the ability to **read proofs**.
 As long as you can follow mathematical arguments,
 then you should be able to follow the exposition
 even if you don't know any geometrical theorems.
-Here is a freely available subset of the book:
 
-- [Table of contents][toc].
+A few links:
+
 - [Chapters 1-3][googlebook] on Google Books preview.
 - _Parody version of entire book_: check out
   [Undergraduate Math 011: a firsT yeaR coursE in geometrY](/textbooks/tr011ey.pdf),
@@ -166,4 +166,3 @@ See also [advice from Geoff Smith on geometry](https://web.archive.org/web/20250
 [girls]: https://www.egmo.org/
 [contests]: https://artofproblemsolving.com/community/c13_contests
 [publishing]: https://blog.evanchen.cc/publishing/
-[toc]: https://www.maa.org/sites/default/files/pdf/pubs/books/EGMO_TOC.pdf
