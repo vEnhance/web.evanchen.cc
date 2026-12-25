@@ -19,11 +19,13 @@ but explanations for why a result "should" be true will supersede formal proofs.
 ## {{ hl("download", "Download links") }}
 
 - [Full PDF (1000 pages)][fullpdf]
+- [Experimental HTML version][html]
 - [Generated files (including per-chapter PDF's)][all]
 - [Source repository: vEnhance/napkin][repo]
 
 [fullpdf]: https://napkin.evanchen.cc/Napkin.pdf
 [repo]: https://github.com/vEnhance/napkin/
+[html]: https://napkin.evanchen.cc/html/
 [all]: https://napkin.evanchen.cc/files.html
 [art]: https://napkin.evanchen.cc/cover-art.png
 
