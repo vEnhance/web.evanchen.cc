@@ -11,6 +11,8 @@ for even more problems and solutions, including most of the ones below.
 
 # {{ hl("imo", "International Math Olympiad") }}
 
+My IMO solutions can be used under [MIT license][MIT].
+
 - IMO 1997 [(PDF)](/exams/IMO-1997-notes.pdf) [(TeX)](/exams/IMO-1997-notes.tex)
 - IMO 1998 [(PDF)](/exams/IMO-1998-notes.pdf) [(TeX)](/exams/IMO-1998-notes.tex)
 - IMO 1999 [(PDF)](/exams/IMO-1999-notes.pdf) [(TeX)](/exams/IMO-1999-notes.tex)
@@ -44,6 +46,8 @@ for even more problems and solutions, including most of the ones below.
 
 # {{ hl("egmo", "European Girls Math Olympiad") }}
 
+My EGMO solutions can be used under [MIT license][MIT].
+
 - EGMO 2012 [(PDF)](/exams/EGMO-2012-notes.pdf) [(TeX)](/exams/EGMO-2012-notes.tex)
 - EGMO 2013 [(PDF)](/exams/EGMO-2013-notes.pdf) [(TeX)](/exams/EGMO-2013-notes.tex)
 - EGMO 2014 [(PDF)](/exams/EGMO-2014-notes.pdf) [(TeX)](/exams/EGMO-2014-notes.tex)
@@ -76,6 +80,8 @@ of the problems and solutions of the olympiad.
 [Download statistics for 2015-present (PDF)](/exams/posted-usamo-statistics.pdf).
 
 ### Problems and solutions to USAMO
+
+My USAMO solutions can be used under [MIT license][MIT].
 
 - USAMO 1996 [(PDF)](/exams/USAMO-1996-notes.pdf) [(TeX)](/exams/USAMO-1996-notes.tex)
 - USAMO 1997 [(PDF)](/exams/USAMO-1997-notes.pdf) [(TeX)](/exams/USAMO-1997-notes.tex)
@@ -268,3 +274,5 @@ rather than some sort of indisputable truth.
 
 [old]: https://drive.google.com/drive/u/1/folders/1jVXuZMdk-GkucFtqPWAIg5xMiQN-E3gf
 [usa-tst-archive]: https://github.com/usa-tst-public/USA-TST-Archive
+
+[MIT]: https://github.com/vEnhance/web.evanchen.cc/blob/main/LICENSE
