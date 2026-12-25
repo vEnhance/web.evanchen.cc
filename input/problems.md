@@ -227,6 +227,10 @@ See also [general ELMO information](https://elmo.evanchen.cc/).
 - ELMO 2020 [(problems)](/exams/ELMO-2020.pdf) [(ELSMO)](/exams/ELSMO-2020.pdf)
 - ELMO 2021 [(problems)](/exams/ELMO-2021.pdf) [(ELSMO)](/exams/ELSMO-2021.pdf)
 - ELMO 2022 [(problems)](/exams/ELMO-2022.pdf) [(ELSMO)](/exams/ELSMO-2022.pdf)
+- ELMO 2023 [(problems)](/exams/ELMO-2023.pdf) [(ELSMO)](/exams/ELSMO-2023.pdf)
+- ELMO 2024 [(problems)](/exams/ELMO-2024.pdf) [(ELSMO)](/exams/ELSMO-2024.pdf)
+- ELMO 2025 [(problems)](/exams/ELMO-2025.pdf) [(ELSMO)](/exams/ELSMO-2025.pdf)
+- ELMO 2026 [(problems)](/exams/ELMO-2026.pdf) [(ELSMO)](/exams/ELSMO-2026.pdf)
 
 ## {{ hl("taiwan", "Taiwan Team Selection Test") }}
 
