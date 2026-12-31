@@ -48,7 +48,7 @@ Taiwan TST Quiz 2015
 
 ## {{ hl("colophon", "Colophon") }}
 
-This is a [open source static website](https://github.com/vEnhance/web.evanchen.cc)
+This is an [open source static website](https://github.com/vEnhance/web.evanchen.cc)
 made using dinosaur-era technology.
 If you want to learn how to build antiquated websites like this,
 see my tutorial [ssg.evanchen.cc](https://ssg.evanchen.cc).
